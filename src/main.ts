@@ -12,6 +12,34 @@ gsap.registerPlugin(ScrollTrigger);
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+function esc(value: string) {
+  return value.replace(/[&<>"']/g, (ch) => {
+    const map: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return map[ch] ?? ch;
+  });
+}
+
+function caseMarkup(item: Work) {
+  const out = item.href
+    ? `<p><a class="text-link" href="${esc(item.href)}" target="_blank" rel="noopener">Open project →</a></p>`
+    : `<p class="todo">Stills and a cut will land here when Aaron supplies them.</p>`;
+  return `<p><a class="text-link" href="/work">← Work</a></p>
+    <figure class="case-hero">
+      <img src="${esc(item.plate)}" alt="${esc(item.title)}" />
+    </figure>
+    <div class="copy-panel">
+      <p class="eyebrow">${esc(item.lane)}</p>
+      <h1>${esc(item.title)}</h1>
+      <dl class="case-specs">
+        <div><dt>Role</dt><dd>${esc(item.role)}</dd></div>
+        <div><dt>Year</dt><dd>${esc(item.year)}</dd></div>
+        <div><dt>Status</dt><dd>${item.status === "live" ? "Live" : "Waiting on Aaron"}</dd></div>
+      </dl>
+      <p>${esc(item.blurb)}</p>
+      ${out}
+    </div>`;
+}
+
 function tile(w: Work) {
   const kairos = w.slug === "kairos-rejuvenation";
   const href = w.status === "live" && w.href ? w.href : `/work/${w.slug}`;
@@ -45,19 +73,34 @@ setText("about-also", about.also);
 setText("about-also-2", about.also);
 setText("about-long-1", about.long[0]);
 setText("about-long-2", about.long[1]);
-setText("email-todo", contact.emailTodo);
-setText("email-todo-2", contact.emailTodo);
-setText("contact-note", contact.note);
 
-const foot = `<strong>${kairosFootnote.label}</strong><br />
-  ${kairosFootnote.name} — ${kairosFootnote.with}<br />
-  <a href="${kairosFootnote.url}">${kairosFootnote.url.replace("https://", "")}</a><br />
-  ${kairosFootnote.address}<br />
-  ${kairosFootnote.phone} · ${kairosFootnote.email}`;
-for (const id of ["kairos-foot", "kairos-foot-2"]) {
-  const el = document.getElementById(id);
-  if (el) el.innerHTML = foot;
+function contactBlock(level: "h1" | "h2") {
+  const tel = kairosFootnote.phone.replace(/[^\d]/g, "");
+  return `<p class="eyebrow">Contact</p>
+    <${level}>${esc(contact.heading)}</${level}>
+    <p class="section-lede">${esc(contact.note)}</p>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <h3>${esc(contact.emailLabel)}</h3>
+        <p class="todo">${esc(contact.emailTodo)}</p>
+      </article>
+      <article class="contact-card">
+        <p class="eyebrow">${esc(kairosFootnote.label)}</p>
+        <h3>${esc(kairosFootnote.name)}</h3>
+        <p>${esc(kairosFootnote.with)}</p>
+        <dl class="case-specs contact-specs">
+          <div><dt>Address</dt><dd>${esc(kairosFootnote.address)}</dd></div>
+          <div><dt>Phone</dt><dd><a class="text-link" href="tel:+1${tel}">${esc(kairosFootnote.phone)}</a></dd></div>
+          <div><dt>Email</dt><dd><a class="text-link" href="mailto:${esc(kairosFootnote.email)}">${esc(kairosFootnote.email)}</a></dd></div>
+        </dl>
+        <p><a class="text-link" href="${esc(kairosFootnote.url)}" target="_blank" rel="noopener">kairosrejuvenation.com →</a></p>
+      </article>
+    </div>`;
 }
+const homeContact = document.getElementById("contact-home");
+const pageContact = document.getElementById("contact-page");
+if (homeContact) homeContact.innerHTML = contactBlock("h2");
+if (pageContact) pageContact.innerHTML = contactBlock("h1");
 
 const nav = document.getElementById("nav");
 const toggle = document.querySelector(".nav-toggle") as HTMLButtonElement | null;
@@ -114,20 +157,12 @@ function show(route: Route) {
     const root = document.getElementById("case-root");
     if (root) {
       root.innerHTML = item
-        ? `<p><a class="text-link" href="/work">← Work</a></p>
-           <figure class="case-hero">
-             <img src="${item.plate}" alt="${item.title}" />
-             <figcaption class="copy-panel">
-               <p class="eyebrow">${item.lane}</p>
-               <h1>${item.title}</h1>
-               <p class="section-lede">${item.role} · ${item.year}</p>
-               <p>${item.blurb}</p>
-               ${item.href ? `<p><a class="text-link" href="${item.href}" target="_blank" rel="noopener">Open project →</a></p>` : `<p class="todo">Stills and a cut will land here when Aaron supplies them.</p>`}
-             </figcaption>
-           </figure>`
+        ? caseMarkup(item)
         : `<div class="copy-panel"><h1>Not found</h1><p><a class="text-link" href="/work">← Work</a></p></div>`;
     }
   }
+  markNav(route);
+  setTitle(route);
   window.scrollTo(0, 0);
   lenis?.scrollTo(0, { immediate: true });
   ScrollTrigger.refresh();
@@ -178,6 +213,26 @@ bindInternalLinks(go);
 window.addEventListener("popstate", () => show(parsePath(window.location.pathname)));
 show(parsePath(window.location.pathname));
 
+function setTitle(route: Route) {
+  const base = "Aaron Torrence";
+  if (route.name === "home") document.title = `${base} — Filmmaker. Photographer. Builder.`;
+  else if (route.name === "work") document.title = `Work — ${base}`;
+  else if (route.name === "about") document.title = `About — ${base}`;
+  else if (route.name === "contact") document.title = `Contact — ${base}`;
+  else if (route.name === "case") {
+    const item = works.find((w) => w.slug === route.slug);
+    document.title = `${item?.title ?? "Work"} — ${base}`;
+  } else document.title = base;
+}
+
+function markNav(route: Route) {
+  const current = route.name === "home" ? "/" : route.name === "case" ? "/work" : `/${route.name}`;
+  document.querySelectorAll(".nav-links a, .footer nav a").forEach((link) => {
+    if (link.getAttribute("href") === current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
 function syncNavTheme() {
   if (!nav) return;
   if (document.body.dataset.route !== "home") {
@@ -192,15 +247,15 @@ window.addEventListener("scroll", syncNavTheme, { passive: true });
 syncNavTheme();
 
 const loader = document.getElementById("loader");
-const count = document.getElementById("loader-count");
+const fill = document.getElementById("loader-fill");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduced) document.documentElement.classList.add("is-reduced");
 
 let p = 0;
 const tickLoader = (done: boolean) => {
-  p = Math.min(24, p + (done ? 8 : 1));
-  if (count) count.textContent = String(p).padStart(2, "0");
-  if (p < 24) requestAnimationFrame(() => tickLoader(done));
+  p = Math.min(100, p + (done ? 34 : 4));
+  if (fill) fill.style.width = `${p}%`;
+  if (p < 100) requestAnimationFrame(() => tickLoader(done));
   else loader?.classList.add("is-done");
 };
 

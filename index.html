@@ -46,11 +46,10 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="loader" id="loader" aria-live="polite">
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
       <div class="loader-inner">
-        <div class="loader-gate" aria-hidden="true"></div>
-        <div class="loader-counter" id="loader-count">00</div>
-        <p class="loader-label">24 fps</p>
+        <p class="loader-name">Aaron Torrence</p>
+        <div class="loader-bar" aria-hidden="true"><span id="loader-fill"></span></div>
       </div>
     </div>
     <div class="grain" aria-hidden="true"></div>
@@ -97,9 +96,9 @@
             <div class="reel-plate">
               <img src="/stills/irix-65.webp" alt="" />
               <div class="reel-plate-inner">
-                <span class="play-btn" aria-hidden="true"><span class="play"></span></span>
                 <strong>Reel forthcoming</strong>
-                <span>A cut will live in this frame</span>
+                <span>A cut will live in this frame.</span>
+                <a class="text-link" href="/work">Browse the index →</a>
               </div>
             </div>
           </div>
@@ -182,12 +181,8 @@
           </div>
         </section>
 
-        <section class="section buy-band" id="contact">
-          <p class="eyebrow">Contact</p>
-          <h2>Start with Aaron.</h2>
-          <p class="section-lede" id="email-todo"></p>
-          <p><a class="pill pill-blue" href="/contact">Get in touch</a></p>
-          <aside class="footnote" id="kairos-foot"></aside>
+        <section class="section" id="contact">
+          <div class="wrap contact-block" id="contact-home"></div>
         </section>
       </main>
     </div>
@@ -226,12 +221,8 @@
     </div>
 
     <div id="view-contact" class="page" hidden>
-      <main class="section buy-band">
-        <p class="eyebrow">Contact</p>
-        <h1>Start with Aaron.</h1>
-        <p class="section-lede" id="contact-note"></p>
-        <p class="todo" id="email-todo-2"></p>
-        <aside class="footnote" id="kairos-foot-2"></aside>
+      <main class="section">
+        <div class="wrap contact-block" id="contact-page"></div>
       </main>
     </div>
 
