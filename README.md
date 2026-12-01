@@ -4,28 +4,21 @@ Personal site for **Aaron Torrence**: filmmaker, photographer, builder. Not a Ka
 
 ## Local
 
+From the repo root:
+
 ```bash
-npm install
-npm run dev
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:4321](http://127.0.0.1:4321).
-
-`npm run build` writes the static site to `dist/`. Preview that folder with `npm run preview` at [http://127.0.0.1:4322](http://127.0.0.1:4322).
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The site is the HTML, CSS, and JS at the root. There is no build step.
 
 ## Host
 
-**Cloudflare Pages**, project `aaron-torrence`, live at https://aaron-torrence.pages.dev. Do not use Vercel. Do not deploy the old `public/` folder or a hand-copied site root.
+**Cloudflare Pages**, project `aaron-torrence`, live at https://aaron-torrence.pages.dev. Do not use Vercel.
 
-Build command: `npm run build`. Output directory: `dist`.
+The GitHub Action assembles a `_site` folder (the root HTML plus `public/`) and runs `wrangler pages deploy _site`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. A push does not deploy until that action is on GitHub.
 
-The GitHub Action in `.github/workflows/deploy-pages.yml` runs that build and `wrangler pages deploy dist` when `main` is pushed. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-
-From this machine, after `npm run build`:
-
-```bash
-npx wrangler pages deploy dist --project-name aaron-torrence --branch main
-```
+`src/` is the earlier Astro app. `npm run dev` still starts it. The pages to preview and deploy are the root HTML files.
 
 ## Docs
 
@@ -40,6 +33,6 @@ npx wrangler pages deploy dist --project-name aaron-torrence --branch main
 
 ## Stack
 
-Astro (static) · GSAP + ScrollTrigger · Lenis. The built site is plain HTML, CSS, and JS in `dist/`. No React, no WebGL stage.
+Static HTML, CSS, and JS. GSAP, ScrollTrigger, and Barba.js load from a CDN. No framework and no WebGL stage.
 
 The About portrait is `public/stills/aaron-portrait.jpg`. Draft work stays marked as draft.

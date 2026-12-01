@@ -1,0 +1,8 @@
+/files/* /public/files/:splat 301
+/stills/* /public/stills/:splat 301
+/plates/* /public/plates/:splat 301
+/delorean/* /public/delorean/:splat 301
+/og.jpg /public/og.jpg 301
+/favicon.svg /public/favicon.svg 301
+/aaron.jpg /public/aaron.jpg 301
+/aaron.webp /public/aaron.webp 301
