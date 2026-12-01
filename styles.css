@@ -270,10 +270,8 @@ h2 {
 }
 .about-grid img {
   width: 100%;
+  height: auto;
   border-radius: 22px;
-  object-fit: cover;
-  aspect-ratio: 4 / 5;
-  object-position: 50% 12%;
 }
 .about-grid p { margin: 0 0 0.9rem; max-width: 40rem; }
 .quiet { color: var(--muted); }
@@ -378,7 +376,7 @@ body.is-locked { overflow: hidden; }
 
 @media (min-width: 800px) {
   .approach { grid-template-columns: repeat(3, 1fr); }
-  .about-grid { grid-template-columns: minmax(220px, 340px) 1fr; gap: 2.5rem; }
+  .about-grid { grid-template-columns: minmax(280px, 1.15fr) 1fr; gap: 2.5rem; align-items: center; }
   .facts { grid-template-columns: 1fr 1fr; }
   .frame-row { grid-template-columns: 1fr 1fr; }
 }
