@@ -9,27 +9,23 @@ npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Lens lab (R3F + Tweakpane + orbit): [http://127.0.0.1:5173/lab](http://127.0.0.1:5173/lab).
+Open [http://127.0.0.1:4321](http://127.0.0.1:4321).
 
-`npm run build` writes `dist/` for Cloudflare Pages.
-
-```bash
-npx wrangler pages deploy dist
-```
-
-Connect the GitHub repo in the Cloudflare dashboard (build command `npm run build`, output `dist`). Do not use Vercel.
+`npm run build` writes the static site to `dist/`. Preview that folder with `npm run preview` at [http://127.0.0.1:4322](http://127.0.0.1:4322).
 
 ## Host
 
-**Cloudflare Pages** from this repo (`dist/` / Vite). Do not use Vercel. GitHub Pages is a last-resort fallback (weak for GLB/HDR).
+**Cloudflare Pages**, project `aaron-torrence`, live at https://aaron-torrence.pages.dev. Do not use Vercel. Do not deploy the old `public/` folder or a hand-copied site root.
 
-Connect the GitHub repo in the Cloudflare dashboard, or:
+Build command: `npm run build`. Output directory: `dist`.
+
+The GitHub Action in `.github/workflows/deploy-pages.yml` runs that build and `wrangler pages deploy dist` when `main` is pushed. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+From this machine, after `npm run build`:
 
 ```bash
-npx wrangler pages deploy dist
+npx wrangler pages deploy dist --project-name aaron-torrence --branch main
 ```
-
-Aaron must buy the domain. Do not invent DNS. See `CNAME.example`.
 
 ## Docs
 
@@ -44,6 +40,6 @@ Aaron must buy the domain. Do not invent DNS. See `CNAME.example`.
 
 ## Stack
 
-Vite 5 · TypeScript · three r170 · GSAP + ScrollTrigger · Lenis. Vanilla Three, no Next.js.
+Astro (static) · GSAP + ScrollTrigger · Lenis. The built site is plain HTML, CSS, and JS in `dist/`. No React, no WebGL stage.
 
-Portrait is the real `public/aaron.jpg`. Work titles stay labeled TODO until Aaron supplies credits. No generated face.
+The About portrait is `public/stills/aaron-portrait.jpg`. Draft work stays marked as draft.

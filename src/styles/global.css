@@ -14,6 +14,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
+html.motion { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
 html.is-transitioning { scroll-behavior: auto; }
 body {
   margin: 0;

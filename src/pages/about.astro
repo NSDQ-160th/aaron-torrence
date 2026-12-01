@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="About — Aaron Torrence"
+  description="Aaron Torrence is a filmmaker, photographer, and builder in Maryland. He is married, with two kids. He formerly worked at BET, served in Army Special Operations, and returned to short films and digital media."
+  path="/about/"
+  image="/stills/aaron-portrait.jpg"
+  ogType="profile"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Aaron Torrence",
+      jobTitle: "Filmmaker, photographer, and builder",
+      image: "https://aaron-torrence.pages.dev/stills/aaron-portrait.jpg",
+      url: "https://aaron-torrence.pages.dev/about/",
+      homeLocation: { "@type": "Place", name: "Maryland" },
+    })} />
+  </Fragment>
+  <main id="content" tabindex="-1">
+    <header class="page-hero">
+      <p class="eyebrow">About</p>
+      <h1>The person.</h1>
+    </header>
+    <section class="chapter">
+      <div class="about-grid reveal">
+        <img
+          src="/stills/aaron-portrait.jpg"
+          alt="Aaron Torrence, in a cap and plaid shirt, beside a floor lamp"
+          width="1723"
+          height="1397"
+        />
+        <div>
+          <p>
+            Aaron Torrence is a filmmaker, photographer, and builder. This site is his studio: film, stills, storyboards, and the companies those skills made possible.
+          </p>
+          <p>He is married, with two kids, and lives in Maryland.</p>
+          <p>
+            He formerly worked at BET, Black Entertainment Television, before joining the military and serving in Army Special Operations. He later worked for several government agencies, then returned to his dream of creating short films and digital media.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Based</dt>
+              <dd>Maryland</dd>
+            </div>
+            <div>
+              <dt>Family</dt>
+              <dd>Married, two kids</dd>
+            </div>
+            <div>
+              <dt>Practice</dt>
+              <dd>Film, stills, storyboards, web</dd>
+            </div>
+          </dl>
+          <p class="story-actions">
+            <a class="button" href="/files/aaron-torrence-resume.pdf" download data-astro-reload>Download the resume</a>
+            <a class="story-link" href="/files/aaron-torrence-resume.pdf" data-astro-reload>Open the PDF</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

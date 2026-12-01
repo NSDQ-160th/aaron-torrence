@@ -1,0 +1,22 @@
+---
+import type { Piece } from "../data/work";
+
+interface Props {
+  piece: Piece;
+}
+
+const { piece } = Astro.props;
+---
+
+<article class="piece reveal" data-lane={piece.lane}>
+  <a class:list={["plate", piece.plateClass]} href={`/work/${piece.slug}/`}>
+    <img src={piece.image} alt={piece.alt} width={piece.width} height={piece.height} />
+  </a>
+  <p class="meta">{piece.meta}</p>
+  <h3><a href={`/work/${piece.slug}/`}>{piece.title}</a></h3>
+  <p>{piece.summary}</p>
+  <ul class="tags">
+    {piece.tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+  <a class="story-link" href={`/work/${piece.slug}/`}>The project’s story</a>
+</article>

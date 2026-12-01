@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import Piece from "../components/Piece.astro";
+import { pieces } from "../data/work";
+---
+
+<Base
+  title="Aaron Torrence — Filmmaker. Photographer. Builder."
+  description="Aaron Torrence. Light, story, and the systems that carry them. A studio of one for film, stills, storyboards, and the companies those skills made possible."
+  path="/"
+  ogType="profile"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Aaron Torrence",
+      jobTitle: "Filmmaker, photographer, and builder",
+      image: "https://aaron-torrence.pages.dev/stills/aaron-portrait.jpg",
+      url: "https://aaron-torrence.pages.dev/",
+      homeLocation: { "@type": "Place", name: "Maryland" },
+    })} />
+  </Fragment>
+  <main id="content" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="hero-wash" aria-hidden="true">
+        <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
+          <path fill="#d9d2c6" d="M0 430 C160 390 250 300 400 330 C560 362 640 250 800 290 C960 330 1040 220 1200 270 L1200 720 L0 720 Z" />
+          <path fill="#cfc6b8" d="M0 520 C220 470 340 430 520 470 C740 518 820 400 1040 450 C1120 470 1160 440 1200 455 L1200 720 L0 720 Z" />
+          <path fill="#e5ded3" opacity="0.9" d="M0 600 C260 560 480 590 720 560 C940 536 1080 580 1200 550 L1200 720 L0 720 Z" />
+        </svg>
+      </div>
+      <svg class="leaf leaf-a" viewBox="0 0 64 84" aria-hidden="true">
+        <path fill="#2f2a26" d="M32 3c2 11 10 14 14 9 0 10 12 13 14 7-2 10 8 16 4 24-8 1-9 12-6 18-8-6-10 4-12 20-2-16-4-26-12-20 3-6 2-17-6-18-4-8 6-14 4-24 2 6 14 3 14-7 4 5 12 2 14-9-8 4-12-2-14-9z" />
+      </svg>
+      <svg class="leaf leaf-b" viewBox="0 0 48 76" aria-hidden="true">
+        <path fill="#2f2a26" d="M24 2l10 18h-6l12 18h-8l12 22H4l12-22H8l12-18h-6z" />
+      </svg>
+      <svg class="leaf leaf-c" viewBox="0 0 36 70" aria-hidden="true">
+        <path fill="#2f2a26" d="M18 2c9 12 14 18 14 30S24 62 18 68C12 62 4 46 4 32S9 14 18 2z" />
+      </svg>
+      <div class="tanzaku" aria-hidden="true">
+        <span>Light</span>
+        <span>Story</span>
+      </div>
+      <p class="role">Filmmaker. Photographer. Builder.</p>
+      <h1>Aaron Torrence</h1>
+      <p class="statement">Light, story, and the systems that carry them.</p>
+      <p class="lede">
+        A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.
+      </p>
+      <p class="hero-actions">
+        <a class="button" href="/contact/">Let’s talk</a>
+      </p>
+      <ul class="chips" aria-label="Categories">
+        <li><a href="/work/?lane=film">Film</a></li>
+        <li><a href="/work/?lane=still">Stills</a></li>
+        <li><a href="/work/?lane=storyboard">Storyboards</a></li>
+        <li><a href="/work/?lane=web">Web</a></li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="work">
+      <div class="chapter-head reveal">
+        <p class="eyebrow">Selected work</p>
+        <h2>Told one piece at a time.</h2>
+        <p class="section-lede">Draft chapters are marked for review. Nothing here is a credit Aaron has not supplied.</p>
+      </div>
+      {pieces.map((piece) => <Piece piece={piece} />)}
+      <p class="more-work"><a class="story-link" href="/work/">All work</a></p>
+    </section>
+
+    <section class="chapter stage" id="approach">
+      <div class="chapter-head reveal">
+        <p class="eyebrow">Approach</p>
+        <h2>Light, then story, then the system.</h2>
+      </div>
+      <ol class="approach">
+        <li class="reveal">
+          <span>01</span>
+          <h3>Light</h3>
+          <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
+        </li>
+        <li class="reveal">
+          <span>02</span>
+          <h3>Story</h3>
+          <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
+        </li>
+        <li class="reveal">
+          <span>03</span>
+          <h3>Systems</h3>
+          <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="chapter about stage" id="about">
+      <div class="chapter-head reveal">
+        <p class="eyebrow">About</p>
+        <h2>The person.</h2>
+      </div>
+      <div class="about-grid reveal">
+        <img
+          src="/stills/aaron-portrait.jpg"
+          alt="Aaron Torrence, in a cap and plaid shirt, beside a floor lamp"
+          width="1723"
+          height="1397"
+        />
+        <div>
+          <p>
+            Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.
+          </p>
+          <p>
+            He is married, with two kids, and lives in Maryland. He formerly worked at BET, Black Entertainment Television, served in Army Special Operations, worked for several government agencies, and returned to short films and digital media.
+          </p>
+          <p class="story-actions">
+            <a class="story-link" href="/about/">About Aaron</a>
+            <a class="story-link" href="/files/aaron-torrence-resume.pdf" data-astro-reload>Resume</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter contact stage" id="contact">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>It starts with a conversation.</h2>
+        <p class="section-lede">A cut, a still, a company, or a question. Start with Aaron.</p>
+        <p><a class="button" href="/contact/">Let’s talk</a></p>
+      </div>
+      <div class="horizon" aria-hidden="true"></div>
+    </section>
+  </main>
+</Base>

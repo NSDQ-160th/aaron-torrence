@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pieceBySlug, pieces } from "../../data/work";
+
+export function getStaticPaths() {
+  return pieces.map((piece) => ({ params: { slug: piece.slug } }));
+}
+
+const piece = pieceBySlug(Astro.params.slug ?? "");
+if (!piece) throw new Error(`Unknown work slug: ${Astro.params.slug}`);
+---
+
+<Base
+  title={`${piece.title} — Aaron Torrence`}
+  description={piece.summary}
+  path={`/work/${piece.slug}/`}
+  image={piece.image}
+  ogType="article"
+>
+  <main id="content" class="story" tabindex="-1">
+    <p><a class="back" href="/work/">← Work</a></p>
+    <figure class:list={["story-hero", piece.heroClass]}>
+      <img src={piece.image} alt={piece.alt} width={piece.width} height={piece.height} />
+    </figure>
+    <p class="meta">{piece.storyMeta}</p>
+    <h1>{piece.title}</h1>
+    {piece.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    {
+      piece.actions && (
+        <p class="story-actions">
+          {piece.actions.map((action) => (
+            <a
+              class={action.download || action.external ? "button" : "story-link"}
+              href={action.href}
+              download={action.download || undefined}
+              rel={action.external ? "noopener noreferrer" : undefined}
+              data-astro-reload={action.href.endsWith(".pdf") ? true : undefined}
+            >
+              {action.label}
+            </a>
+          ))}
+        </p>
+      )
+    }
+    {
+      piece.frames && (
+        <div class="frame-row">
+          {piece.frames.map((frame) => (
+            <figure class="frame">
+              <img src={frame.src} alt={frame.alt} />
+              <figcaption>{frame.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </main>
+</Base>

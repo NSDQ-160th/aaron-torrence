@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import Piece from "../../components/Piece.astro";
+import { pieces } from "../../data/work";
+---
+
+<Base
+  title="Work — Aaron Torrence"
+  description="Selected work by Aaron Torrence: film, stills, storyboards, and the web. Draft chapters are marked for review."
+  path="/work/"
+>
+  <main id="content" tabindex="-1">
+    <header class="page-hero">
+      <p class="eyebrow">Selected work</p>
+      <h1>Told one piece at a time.</h1>
+      <p class="lede">Draft chapters are marked for review. Nothing here is a credit Aaron has not supplied.</p>
+    </header>
+    <section class="chapter">
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="film" aria-pressed="false">Film</button>
+        <button type="button" data-filter="still" aria-pressed="false">Stills</button>
+        <button type="button" data-filter="storyboard" aria-pressed="false">Storyboards</button>
+        <button type="button" data-filter="web" aria-pressed="false">Web</button>
+      </div>
+      {pieces.map((piece) => <Piece piece={piece} />)}
+    </section>
+  </main>
+</Base>
