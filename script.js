@@ -106,6 +106,120 @@
     });
   }
 
+  var groveIdle = false;
+
+  function ensureGrove() {
+    if (document.querySelector(".grove")) return;
+    var grove = document.createElement("div");
+    grove.className = "grove";
+    grove.setAttribute("aria-hidden", "true");
+    grove.innerHTML =
+      '<svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax meet">' +
+      '<g class="grove-far" fill="#2a2622">' +
+      '<ellipse cx="1280" cy="210" rx="280" ry="170" opacity="0.05"/>' +
+      '<path opacity="0.055" d="M0 690C220 640 460 670 720 610 980 548 1200 590 1440 520L1440 900H0Z"/>' +
+      '<g opacity="0.2" transform="translate(48 560)">' +
+      '<path d="M40 250 46 36 52 250Z"/>' +
+      '<path fill="none" stroke="#2a2622" stroke-width="1.7" stroke-linecap="round" d="M46 150C18 132 6 96 24 64M46 118C74 100 90 72 78 42M46 86C26 68 22 42 36 26"/>' +
+      "</g></g>" +
+      '<g class="grove-mid" fill="none" stroke="#2a2622" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M1348 900C1332 720 1316 540 1292 370 1274 250 1256 170 1236 96" stroke-width="16" opacity="0.22"/>' +
+      '<path d="M1272 168C1160 128 1040 92 900 64" stroke-width="3.4" opacity="0.24"/>' +
+      '<path d="M1088 96C1024 78 980 88 930 112" stroke-width="1.8" opacity="0.18"/>' +
+      '<path d="M1184 120C1248 86 1312 72 1388 64" stroke-width="2.2" opacity="0.2"/>' +
+      '<path d="M1304 250C1360 210 1404 180 1436 150" stroke-width="3" opacity="0.2"/>' +
+      '<path d="M1316 420C1372 380 1410 350 1440 318" stroke-width="3.4" opacity="0.18"/>' +
+      '<path d="M1324 560C1376 530 1412 500 1440 470" stroke-width="2.4" opacity="0.16"/>' +
+      '<path d="M1260 140C1224 168 1204 206 1216 246" stroke-width="1.6" opacity="0.16"/>' +
+      "</g>" +
+      '<g class="grove-branch" fill="none" stroke="#2a2622" stroke-linecap="round">' +
+      '<path d="M1040 78C960 58 880 48 790 56" stroke-width="2" opacity="0.2"/>' +
+      '<path d="M900 60C874 42 858 22 868 6" stroke-width="1.4" opacity="0.16"/>' +
+      '<path d="M820 62C796 84 786 108 798 128" stroke-width="1.3" opacity="0.14"/>' +
+      "</g>" +
+      '<g transform="translate(868 44)"><g class="grove-bird"><g class="grove-bird-idle" fill="#1c1917">' +
+      '<path opacity="0.7" d="M0 7c7-2 13 0 16 5-4 1-9 4-14 4-1 4-3 7-2 10H-2c0-4 1-7 3-9-5 0-10-3-11-8 3-2 6-3 10-2z"/>' +
+      '<circle cx="12" cy="9" r="0.7" fill="#f4efe6"/>' +
+      '<path d="M15 9.2 21 8" stroke="#1c1917" stroke-width="1" fill="none"/>' +
+      "</g></g></g>" +
+      '<g transform="translate(1248 108)"><g class="grove-bird"><g class="grove-bird-idle" fill="#1c1917">' +
+      '<path opacity="0.62" d="M0 6c6-1 11 1 13 5-3 1-7 3-11 3-1 3-2 6-1 8h-3c0-3 1-6 2-7-4 0-8-2-9-6 2-2 5-3 9-3z"/>' +
+      '<circle cx="10" cy="8" r="0.6" fill="#f4efe6"/>' +
+      '<path d="M13 8.2 18 7.2" stroke="#1c1917" stroke-width="0.9" fill="none"/>' +
+      "</g></g></g>" +
+      '<g transform="translate(760 36)"><g class="grove-bird"><g class="grove-bird-idle" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" opacity="0.5">' +
+      '<path d="M0 12C10 2 16 8 22 10 30 2 38 6 46 12"/>' +
+      "</g></g></g>" +
+      '<g transform="translate(980 22)"><g class="grove-bird"><g class="grove-bird-idle" fill="none" stroke="#1c1917" stroke-width="1.35" stroke-linecap="round" opacity="0.4">' +
+      '<path d="M0 9C8 2 13 6 18 8 24 2 30 5 36 9"/>' +
+      "</g></g></g>" +
+      '<g transform="translate(620 88)"><g class="grove-bird"><g class="grove-bird-idle" fill="none" stroke="#1c1917" stroke-width="1.4" stroke-linecap="round" opacity="0.34">' +
+      '<path d="M0 8C9 0 15 5 20 6 27 0 34 4 40 8"/>' +
+      "</g></g></g>" +
+      '<g transform="translate(1100 70)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.26" d="M0 0c4 6 5 12 0 18-5-6-4-12 0-18z"/></g></g></g>' +
+      '<g transform="translate(1260 150)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.22" d="M0 0c5 7 6 14 0 20-6-6-5-13 0-20z"/></g></g></g>' +
+      '<g transform="translate(960 48)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.18" d="M0 0c3 5 4 10 0 15-4-5-3-10 0-15z"/></g></g></g>' +
+      '<g transform="translate(1360 280)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.22" d="M0 0c4 6 4 13 0 18-4-5-4-12 0-18z"/></g></g></g>' +
+      '<g transform="translate(1188 40)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.16" d="M0 0c3 4 3 9 0 13-3-4-3-9 0-13z"/></g></g></g>' +
+      "</svg>";
+    var veilNode = veil();
+    if (veilNode && veilNode.parentNode) veilNode.parentNode.insertBefore(grove, veilNode);
+    else document.body.appendChild(grove);
+  }
+
+  function scrub(target, vars, amount) {
+    vars.ease = "none";
+    vars.scrollTrigger = {
+      trigger: document.body,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: amount,
+    };
+    gsap.fromTo(target, { y: 0, x: 0, rotation: 0 }, vars);
+  }
+
+  function bindGrove() {
+    if (reduce || !window.gsap || !window.ScrollTrigger || !document.querySelector(".grove")) return;
+    if (!groveIdle) {
+      groveIdle = true;
+      gsap.to(".grove-bird-idle", {
+        y: -8,
+        duration: 2.8,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut",
+        stagger: 0.4,
+      });
+      gsap.to(".grove-leaf-idle", {
+        rotation: 10,
+        duration: 4.2,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut",
+        stagger: 0.25,
+        transformOrigin: "50% 0%",
+      });
+    }
+    scrub(".grove-far", { y: -48 }, 0.9);
+    scrub(".grove-mid", { y: -120, rotation: -1.4 }, 0.55);
+    scrub(".grove-branch", { y: -70, rotation: 2.4 }, 0.35);
+    scrub(".grove-bird", { y: -36, x: 26 }, 0.25);
+    scrub(".grove-leaf", { y: 80, x: -18, rotation: 16 }, 0.2);
+    var work = document.querySelector("#work");
+    var quiet = window.matchMedia("(max-width: 720px)").matches;
+    gsap.fromTo(
+      ".grove",
+      { opacity: quiet ? 0.5 : 1 },
+      {
+        opacity: quiet ? 0.22 : 0.34,
+        ease: "none",
+        scrollTrigger: work
+          ? { trigger: work, start: "top 80%", end: "top 20%", scrub: 0.4 }
+          : { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.6 },
+      }
+    );
+  }
+
   function showStatic() {
     document.documentElement.classList.remove("motion");
     document.querySelectorAll(".reveal, .piece").forEach(function (el) {
@@ -194,6 +308,7 @@
         }, { once: true });
       }
     });
+    bindGrove();
     ScrollTrigger.refresh();
   }
 
@@ -289,6 +404,7 @@
   function boot() {
     if (booted) return;
     booted = true;
+    ensureGrove();
     if (reduce || !window.gsap || !window.barba) {
       initPage();
       return;
