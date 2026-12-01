@@ -8,9 +8,9 @@
       name="description"
       content="Aaron Torrence. Light, story, and the systems that carry them. A studio of one for film, stills, storyboards, and the companies those skills made possible."
     />
-    <meta name="theme-color" content="#f3f0ea" />
+    <meta name="theme-color" content="#f4efe6" />
     <link rel="canonical" href="https://aaron-torrence.pages.dev/" />
-    <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content="Aaron Torrence — Filmmaker. Photographer. Builder." />
     <meta
       property="og:description"
@@ -23,18 +23,15 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aaron Torrence — Filmmaker. Photographer. Builder." />
-    <meta
-      name="twitter:description"
-      content="Light, story, and the systems that carry them."
-    />
+    <meta name="twitter:description" content="Light, story, and the systems that carry them." />
     <meta name="twitter:image" content="https://aaron-torrence.pages.dev/public/og.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=Outfit:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,27 +40,44 @@
         "jobTitle": "Filmmaker, photographer, and builder",
         "image": "https://aaron-torrence.pages.dev/public/stills/aaron-portrait.jpg",
         "url": "https://aaron-torrence.pages.dev/",
-        "homeLocation": {
-          "@type": "Place",
-          "name": "Hagerstown, Maryland"
-        }
+        "homeLocation": { "@type": "Place", "name": "Hagerstown, Maryland" }
       }
     </script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="nav">
-      <a class="mark" href="#top">Aaron Torrence</a>
+      <a class="mark" href="/">Aaron Torrence</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="/work/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </header>
 
     <main id="content">
       <section class="hero" id="top">
+        <div class="hero-wash" aria-hidden="true">
+          <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
+            <path fill="#d9d2c6" d="M0 430 C160 390 250 300 400 330 C560 362 640 250 800 290 C960 330 1040 220 1200 270 L1200 720 L0 720 Z" />
+            <path fill="#cfc6b8" d="M0 520 C220 470 340 430 520 470 C740 518 820 400 1040 450 C1120 470 1160 440 1200 455 L1200 720 L0 720 Z" />
+            <path fill="#e5ded3" opacity="0.9" d="M0 600 C260 560 480 590 720 560 C940 536 1080 580 1200 550 L1200 720 L0 720 Z" />
+          </svg>
+        </div>
+        <svg class="leaf leaf-a" viewBox="0 0 64 84" aria-hidden="true">
+          <path fill="#2f2a26" d="M32 3c2 11 10 14 14 9 0 10 12 13 14 7-2 10 8 16 4 24-8 1-9 12-6 18-8-6-10 4-12 20-2-16-4-26-12-20 3-6 2-17-6-18-4-8 6-14 4-24 2 6 14 3 14-7 4 5 12 2 14-9-8 4-12-2-14-9z" />
+        </svg>
+        <svg class="leaf leaf-b" viewBox="0 0 48 76" aria-hidden="true">
+          <path fill="#2f2a26" d="M24 2l10 18h-6l12 18h-8l12 22H4l12-22H8l12-18h-6z" />
+        </svg>
+        <svg class="leaf leaf-c" viewBox="0 0 36 70" aria-hidden="true">
+          <path fill="#2f2a26" d="M18 2c9 12 14 18 14 30S24 62 18 68C12 62 4 46 4 32S9 14 18 2z" />
+        </svg>
+        <div class="tanzaku" aria-hidden="true">
+          <span>Light</span>
+          <span>Story</span>
+        </div>
         <p class="role">Filmmaker. Photographer. Builder.</p>
         <h1>Aaron Torrence</h1>
         <p class="statement">Light, story, and the systems that carry them.</p>
@@ -71,153 +85,114 @@
           A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.
         </p>
         <p class="hero-actions">
-          <a class="button" href="#contact">Let’s talk</a>
+          <a class="button" href="/contact/">Let’s talk</a>
         </p>
         <ul class="chips" aria-label="Categories">
-          <li>Film</li>
-          <li>Stills</li>
-          <li>Storyboards</li>
-          <li>Web</li>
+          <li><a href="/work/?lane=film">Film</a></li>
+          <li><a href="/work/?lane=still">Stills</a></li>
+          <li><a href="/work/?lane=storyboard">Storyboards</a></li>
+          <li><a href="/work/?lane=web">Web</a></li>
         </ul>
       </section>
 
       <section class="chapter" id="work">
-        <div class="chapter-head">
+        <div class="chapter-head reveal">
           <p class="eyebrow">Selected work</p>
           <h2>Told one piece at a time.</h2>
           <p class="section-lede">Draft chapters are marked for review. Nothing here is a credit Aaron has not supplied.</p>
         </div>
-        <div class="filters" role="group" aria-label="Filter by category">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="film" aria-pressed="false">Film</button>
-          <button type="button" data-filter="still" aria-pressed="false">Stills</button>
-          <button type="button" data-filter="storyboard" aria-pressed="false">Storyboards</button>
-          <button type="button" data-filter="web" aria-pressed="false">Web</button>
-        </div>
 
-        <article class="piece" data-lane="storyboard">
-          <a class="plate" href="#health-wellness">
-            <img
-              src="public/files/health-wellness-storyboard.jpg"
-              alt="Storyboard cover: Visual Systems for Health and Wellness"
-              width="1800"
-              height="1012"
-            />
+        <article class="piece reveal" data-lane="storyboard">
+          <a class="plate" href="/work/health-wellness/">
+            <img src="/public/files/health-wellness-storyboard.jpg" alt="Storyboard cover: Visual Systems for Health and Wellness" width="1800" height="1012" />
           </a>
           <p class="meta">Storyboard · 2026</p>
-          <h3><a href="#health-wellness">Visual Systems for Health &amp; Wellness</a></h3>
-          <p>
-            A seven-page storyboard for visual systems aimed at fitness, physical therapy, hormone therapy, and weight-loss clinics.
-          </p>
+          <h3><a href="/work/health-wellness/">Visual Systems for Health &amp; Wellness</a></h3>
+          <p>A seven-page storyboard for visual systems aimed at fitness, physical therapy, hormone therapy, and weight-loss clinics.</p>
           <ul class="tags">
             <li>Storyboard</li>
             <li>Visual systems</li>
             <li>Motion</li>
           </ul>
-          <a class="story-link" href="#health-wellness">The project’s story</a>
+          <a class="story-link" href="/work/health-wellness/">The project’s story</a>
         </article>
 
-        <article class="piece" data-lane="film">
-          <a class="plate" href="#65-on-the-table">
-            <img
-              src="public/stills/irix-65.webp"
-              alt="Black and white still of an Irix 65mm lens on a Lumix, on a table"
-              width="1182"
-              height="665"
-            />
+        <article class="piece reveal" data-lane="film">
+          <a class="plate" href="/work/65-on-the-table/">
+            <img src="/public/stills/irix-65.webp" alt="Black and white still of an Irix 65mm lens on a Lumix, on a table" width="1182" height="665" />
           </a>
           <p class="meta">Film · 2026 · Draft</p>
-          <h3><a href="#65-on-the-table">65 on the table</a></h3>
-          <p>
-            A draft for review. One real still of an Irix 65mm on a Lumix. This is not a released film.
-          </p>
+          <h3><a href="/work/65-on-the-table/">65 on the table</a></h3>
+          <p>A draft for review. One real still of an Irix 65mm on a Lumix. This is not a released film.</p>
           <ul class="tags">
             <li>Draft</li>
             <li>Camera study</li>
           </ul>
-          <a class="story-link" href="#65-on-the-table">The project’s story</a>
+          <a class="story-link" href="/work/65-on-the-table/">The project’s story</a>
         </article>
 
-        <article class="piece" data-lane="still">
-          <a class="plate plate-portrait" href="#bare-trees">
-            <img
-              src="public/stills/aaron-woods.webp"
-              alt="Aaron Torrence in a winter woods, bare trees behind him"
-              width="769"
-              height="1024"
-            />
+        <article class="piece reveal" data-lane="still">
+          <a class="plate plate-portrait" href="/work/bare-trees/">
+            <img src="/public/stills/aaron-woods.webp" alt="Aaron Torrence in a winter woods, bare trees behind him" width="769" height="1024" />
           </a>
           <p class="meta">Still · 2026 · Draft</p>
-          <h3><a href="#bare-trees">Bare trees</a></h3>
-          <p>
-            A draft for review. The portrait, the branches, and the pack all come from one winter photograph.
-          </p>
+          <h3><a href="/work/bare-trees/">Bare trees</a></h3>
+          <p>A draft for review. The portrait, the branches, and the pack all come from one winter photograph.</p>
           <ul class="tags">
             <li>Draft</li>
             <li>One photograph</li>
           </ul>
-          <a class="story-link" href="#bare-trees">The project’s story</a>
+          <a class="story-link" href="/work/bare-trees/">The project’s story</a>
         </article>
 
-        <article class="piece" data-lane="web">
-          <a class="plate plate-top" href="#kairos">
-            <img
-              src="public/files/kairos-home.jpg"
-              alt="Kairos Rejuvenation home page, with the clinic name and a way to book"
-              width="1440"
-              height="1500"
-            />
+        <article class="piece reveal" data-lane="web">
+          <a class="plate plate-top" href="/work/kairos/">
+            <img src="/public/files/kairos-home.jpg" alt="Kairos Rejuvenation home page, with the clinic name and a way to book" width="1440" height="1500" />
           </a>
           <p class="meta">Web · 2026 · Hagerstown</p>
-          <h3><a href="#kairos">Kairos Rejuvenation</a></h3>
-          <p>
-            The public website for the Hagerstown clinic: a home page, care paths, published pricing, and online booking.
-          </p>
+          <h3><a href="/work/kairos/">Kairos Rejuvenation</a></h3>
+          <p>The public website for the Hagerstown clinic: a home page, care paths, published pricing, and online booking.</p>
           <ul class="tags">
             <li>Website</li>
             <li>Booking</li>
             <li>Pricing</li>
           </ul>
-          <a class="story-link" href="#kairos">The project’s story</a>
+          <a class="story-link" href="/work/kairos/">The project’s story</a>
         </article>
 
-        <article class="piece" data-lane="name">
-          <a class="plate plate-top" href="#the-studio">
-            <img
-              src="public/files/the-studio.jpg"
-              alt="Black card reading Working name, The studio"
-              width="1600"
-              height="1000"
-            />
+        <article class="piece reveal" data-lane="name">
+          <a class="plate" href="/work/the-studio/">
+            <img src="/public/files/the-studio.jpg" alt="Black card reading Working name, The studio" width="1600" height="1000" />
           </a>
           <p class="meta">Working name · 2026 · Draft</p>
-          <h3><a href="#the-studio">The studio</a></h3>
+          <h3><a href="/work/the-studio/">The studio</a></h3>
           <p>A draft for review. A working name for the studio. The public name is still open.</p>
           <ul class="tags">
             <li>Draft</li>
             <li>Working name</li>
           </ul>
-          <a class="story-link" href="#the-studio">The project’s story</a>
+          <a class="story-link" href="/work/the-studio/">The project’s story</a>
         </article>
+        <p class="more-work"><a class="story-link" href="/work/">All work</a></p>
       </section>
 
       <section class="chapter" id="approach">
-        <div class="chapter-head">
+        <div class="chapter-head reveal">
           <p class="eyebrow">Approach</p>
           <h2>Light, then story, then the system.</h2>
         </div>
         <ol class="approach">
-          <li>
+          <li class="reveal">
             <span>01</span>
             <h3>Light</h3>
             <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
           </li>
-          <li>
+          <li class="reveal">
             <span>02</span>
             <h3>Story</h3>
             <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
           </li>
-          <li>
+          <li class="reveal">
             <span>03</span>
             <h3>Systems</h3>
             <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>
@@ -226,13 +201,13 @@
       </section>
 
       <section class="chapter about" id="about">
-        <div class="chapter-head">
+        <div class="chapter-head reveal">
           <p class="eyebrow">About</p>
           <h2>The person, then the ventures.</h2>
         </div>
-        <div class="about-grid">
+        <div class="about-grid reveal">
           <img
-            src="public/stills/aaron-portrait.jpg"
+            src="/public/stills/aaron-portrait.jpg"
             alt="Aaron Torrence, in a cap and plaid shirt, beside a floor lamp"
             width="1723"
             height="1397"
@@ -242,162 +217,35 @@
               Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.
             </p>
             <p>
-              He is based in Hagerstown, Maryland. Kairos Rejuvenation is a venture with his wife, Dr. Kristina Torrence, who is the Medical Director.
+              He is based in Hagerstown, Maryland. Kairos Rejuvenation, with Dr. Kristina Torrence, is one venture from that work. She is the Medical Director.
             </p>
             <p class="quiet">
-              He is not a prescribing clinician. Any coaching alongside Kairos is lifestyle support — sleep, nutrition basics, movement, consistency — and does not replace medical care.
+              He is not a prescribing clinician. Coaching is lifestyle support — sleep, nutrition basics, movement, consistency. It complements physician-led care and does not replace it.
             </p>
-            <dl class="facts">
-              <div>
-                <dt>Based</dt>
-                <dd>Hagerstown, Maryland</dd>
-              </div>
-              <div>
-                <dt>Venture</dt>
-                <dd>Kairos Rejuvenation, with Dr. Kristina Torrence</dd>
-              </div>
-            </dl>
+            <p><a class="story-link" href="/about/">About Aaron</a></p>
           </div>
         </div>
       </section>
 
       <section class="chapter contact" id="contact">
-        <p class="eyebrow">Contact</p>
-        <h2>It starts with a conversation.</h2>
-        <p class="section-lede">A cut, a still, a company, or a question. Start with Aaron.</p>
-        <p class="email-placeholder">
-          <span>Email</span>
-          Placeholder — personal inbox not published yet
-        </p>
-        <a class="button" href="#contact">Let’s talk</a>
-        <aside class="footnote">
-          <p>
-            Kairos Rejuvenation is a separate venture, co-owned with Dr. Kristina Torrence, Medical Director. Clinic bookings are not the primary path on this page.
-          </p>
-          <p>
-            <a href="https://www.kairosrejuvenation.com">kairosrejuvenation.com</a>
-            · 12916 Conamar Dr, Suite 105, Hagerstown, MD 21742 · 301.798.6025
-          </p>
-        </aside>
+        <div class="reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>It starts with a conversation.</h2>
+          <p class="section-lede">A cut, a still, a company, or a question. Start with Aaron.</p>
+          <p><a class="button" href="/contact/">Let’s talk</a></p>
+        </div>
+        <div class="horizon" aria-hidden="true"></div>
       </section>
     </main>
-
-    <div class="stories" hidden>
-      <article class="story" data-story="health-wellness" hidden>
-        <p><a class="back" href="#work">← Work</a></p>
-        <figure class="story-hero">
-          <img
-            src="public/files/health-wellness-storyboard.jpg"
-            alt="Storyboard cover: Visual Systems for Health and Wellness"
-          />
-        </figure>
-        <p class="meta">Storyboard · Capstone · 2026</p>
-        <h2>Visual Systems for Health &amp; Wellness</h2>
-        <p>
-          The boards move in one pass: a home promise, an about frame, four concept clinics, a case study, motion and sound, a therapy-plan screen, and a contact frame. The clinic names inside the PDF are concepts for the storyboard.
-        </p>
-        <p class="story-actions">
-          <a class="button" href="public/files/health-wellness-portfolio-storyboard.pdf" download>Download the storyboard</a>
-          <a class="story-link" href="public/files/health-wellness-portfolio-storyboard.pdf">Open the PDF</a>
-        </p>
-      </article>
-
-      <article class="story" data-story="65-on-the-table" hidden>
-        <p><a class="back" href="#work">← Work</a></p>
-        <figure class="story-hero">
-          <img
-            src="public/stills/irix-65.webp"
-            alt="Irix 65mm lens on a Lumix, on a table"
-          />
-        </figure>
-        <p class="meta">Film · Camera study · Draft for review</p>
-        <h2>65 on the table</h2>
-        <p>
-          This chapter is a draft, not a finished film. The picture is a real frame: an Irix 65mm T1.5 on a Lumix, on a table. The closer frame is a crop of that same still. There is no moving cut yet. A reel file is what that needs.
-        </p>
-        <figure class="frame">
-          <img
-            src="public/files/irix-65-lens.jpg"
-            alt="Crop of the same still, centered on the Irix 65mm T1.5 lens"
-          />
-          <figcaption>Same still, cropped to the lens</figcaption>
-        </figure>
-      </article>
-
-      <article class="story" data-story="bare-trees" hidden>
-        <p><a class="back" href="#work">← Work</a></p>
-        <figure class="story-hero story-hero-portrait">
-          <img
-            src="public/stills/aaron-woods.webp"
-            alt="Aaron Torrence in a winter woods"
-          />
-        </figure>
-        <p class="meta">Still · One photograph · Draft for review</p>
-        <h2>Bare trees</h2>
-        <p>
-          This series is a draft for review. Every frame is the same photograph: Aaron in a winter woods, bare trees behind him. The large frame is the full picture. Branches is the sky above the hat. The pack is the jacket and strap at the bottom of that file. Separate photographs for a longer series are still to come.
-        </p>
-        <div class="frame-row">
-          <figure class="frame">
-            <img src="public/files/bare-trees-branches.jpg" alt="Bare winter branches against a bright sky" />
-            <figcaption>Branches</figcaption>
-          </figure>
-          <figure class="frame">
-            <img src="public/files/bare-trees-gear.jpg" alt="Jacket and pack strap from the same photograph" />
-            <figcaption>The pack</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="story" data-story="kairos" hidden>
-        <p><a class="back" href="#work">← Work</a></p>
-        <figure class="story-hero story-hero-top">
-          <img
-            src="public/files/kairos-home.jpg"
-            alt="Kairos Rejuvenation home page"
-          />
-        </figure>
-        <p class="meta">Web · Hagerstown · 2026</p>
-        <h2>Kairos Rejuvenation</h2>
-        <p>
-          Aaron designed and built kairosrejuvenation.com. The home page leads with the clinic name, then the promise and a way to book. Medical, aesthetics, pricing, labs, and telehealth each have a page. Visits go to the clinic scheduler. Dr. Kristina Torrence is the Medical Director. These frames are the live site.
-        </p>
-        <p class="story-actions">
-          <a class="button" href="https://www.kairosrejuvenation.com">Open the live site</a>
-        </p>
-        <div class="frame-row">
-          <figure class="frame">
-            <img src="public/files/kairos-services.jpg" alt="Kairos services page" />
-            <figcaption>Services</figcaption>
-          </figure>
-          <figure class="frame">
-            <img src="public/files/kairos-pricing.jpg" alt="Kairos pricing page with published rates" />
-            <figcaption>Pricing</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="story" data-story="the-studio" hidden>
-        <p><a class="back" href="#work">← Work</a></p>
-        <figure class="story-hero">
-          <img src="public/files/the-studio.jpg" alt="Working name card for The studio" />
-        </figure>
-        <p class="meta">Working name · Draft for review</p>
-        <h2>The studio</h2>
-        <p>
-          This chapter is here so it can be reviewed while the public name is still open. There is no company URL yet, and the card is a stand-in, not a logo. Kairos Rejuvenation is a separate project and has its own chapter.
-        </p>
-      </article>
-    </div>
 
     <footer class="footer">
       <p>© <span id="year">2026</span> Aaron Torrence. Studio site — not a clinic landing page.</p>
       <nav aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="/work/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </footer>
-    <script src="script.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>

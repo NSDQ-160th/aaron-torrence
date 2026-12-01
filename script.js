@@ -1,6 +1,22 @@
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+document.documentElement.classList.add("js");
+
+const storyRoutes = {
+  "health-wellness": "/work/health-wellness/",
+  "65-on-the-table": "/work/65-on-the-table/",
+  "bare-trees": "/work/bare-trees/",
+  "kairos": "/work/kairos/",
+  "the-studio": "/work/the-studio/",
+};
+
+const path = location.pathname;
+if ((path === "/" || path === "/index.html") && location.hash) {
+  const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (storyRoutes[id]) location.replace(storyRoutes[id]);
+}
+
 const nav = document.querySelector(".nav");
 const toggle = document.querySelector(".nav-toggle");
 const links = document.getElementById("nav-links");
@@ -32,54 +48,44 @@ window.addEventListener("scroll", () => {
   nav?.classList.toggle("is-scrolled", window.scrollY > 8);
 }, { passive: true });
 
-const stories = [...document.querySelectorAll("[data-story]")];
-const storiesWrap = document.querySelector(".stories");
+const lanes = ["all", "film", "still", "storyboard", "web"];
 
-function storyId() {
-  const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
-  return stories.some((story) => story.dataset.story === hash) ? hash : "";
+function applyLane(lane) {
+  const next = lanes.includes(lane) ? lane : "all";
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.filter === next ? "true" : "false");
+  });
+  document.querySelectorAll(".piece").forEach((piece) => {
+    piece.hidden = next !== "all" && piece.dataset.lane !== next;
+  });
 }
 
-function renderRoute() {
-  const id = storyId();
-  document.body.classList.toggle("is-story", Boolean(id));
-  if (storiesWrap) storiesWrap.hidden = !id;
-  stories.forEach((story) => {
-    story.hidden = story.dataset.story !== id;
+const filterButtons = document.querySelectorAll("[data-filter]");
+if (filterButtons.length) {
+  const requested = new URLSearchParams(location.search).get("lane");
+  applyLane(requested || "all");
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      applyLane(button.dataset.filter);
+      const url = new URL(location.href);
+      if (button.dataset.filter === "all") url.searchParams.delete("lane");
+      else url.searchParams.set("lane", button.dataset.filter);
+      history.replaceState(null, "", url.pathname + url.search);
+    });
   });
-  if (id) window.scrollTo(0, 0);
 }
 
-window.addEventListener("hashchange", renderRoute);
-renderRoute();
-
-document.querySelectorAll("[data-filter]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const lane = button.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach((other) => {
-      other.setAttribute("aria-pressed", other === button ? "true" : "false");
-    });
-    document.querySelectorAll(".piece").forEach((piece) => {
-      piece.hidden = lane !== "all" && piece.dataset.lane !== lane;
-    });
-  });
-});
-
-const sections = ["work", "about", "contact"]
-  .map((id) => document.getElementById(id))
-  .filter(Boolean);
-
-if ("IntersectionObserver" in window && sections.length) {
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reveals = document.querySelectorAll(".reveal");
+if (!reduce && "IntersectionObserver" in window && reveals.length) {
   const observer = new IntersectionObserver((entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    document.querySelectorAll(".nav-links a").forEach((link) => {
-      const on = link.getAttribute("href") === `#${visible.target.id}`;
-      if (on) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
     });
-  }, { rootMargin: "-40% 0px -50% 0px", threshold: [0.15, 0.4] });
-  sections.forEach((section) => observer.observe(section));
+  }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach((el) => observer.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add("is-in"));
 }
