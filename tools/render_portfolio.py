@@ -23,7 +23,7 @@ PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
 ASSET = "3"
-SHELL = "4"
+SHELL = "5"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -267,17 +267,25 @@ PIECES = [
         "year": "2026",
         "klass": "None.",
         "collab": "Individual",
-        "contribution": "Aaron Torrence made the still and the closer crop of the lens. There is no crew and no moving cut.",
-        "media": "Photography. One camera still, plus a crop centered on the lens.",
-        "blurb": "A camera study. One still of an Irix 65mm on a Lumix, and a closer crop of the glass.",
+        "contribution": "Aaron Torrence made the still and the closer crop of the lens. The fifteen-second study on this page treats that subject. It is not footage of the camera in the photograph.",
+        "media": "Photography, plus a 15-second motion study. One camera still, a crop centered on the lens, and the study.",
+        "blurb": "A camera study. One still of an Irix 65mm on a Lumix, a closer crop of the glass, and a fifteen-second move into the lens.",
         "synopsis": (
-            "65 on the table is a camera study. The picture is one real still: an Irix 65mm on a Lumix, "
+            "65 on the table is a camera study. The photograph is one real still: an Irix 65mm on a Lumix, "
             "at rest on a table. The wide frame shows the kit. The closer frame crops to the barrel and "
-            "the glass. What it communicates is the tool before the shot. Metal, glass, and a decision "
-            "about light that has not been made yet. There is no moving image in this piece. The still "
-            "is the work. It asks a viewer to look at the instrument as an object with weight, not as "
-            "a logo for a production."
+            "the glass. A fifteen-second study then moves across that idea, from the lens on the table "
+            "into the glass. What it communicates is the tool before the shot. Metal, glass, and a decision "
+            "about light that has not been made yet. The still is the record. The moving study asks a viewer "
+            "to look at the instrument as an object with weight."
         ),
+        "study": {
+            "file": "/public/files/65-on-the-table.mp4",
+            "poster": "/public/files/65-on-the-table.jpg",
+            "width": 1248,
+            "height": 704,
+            "label": "Fifteen-second study of a lens on a table, moving into the glass",
+            "caption": "A fifteen-second study of the same subject. It is not the photograph above.",
+        },
         "image": "/public/stills/irix-65-grade.jpg",
         "alt": "Black and white still of an Irix 65mm lens on a Lumix, on a table",
         "plate": "",
@@ -691,6 +699,47 @@ def frames_html(frames: list[tuple[str, str, str]], row: str = "") -> str:
     return f'        <div class="{klass}">\n' + "\n".join(cards) + "\n        </div>"
 
 
+def contents_html(films_link: bool = True) -> str:
+    items = []
+    for piece in PIECES:
+        items.append(
+            f'            <li><a href="/work/{piece["slug"]}/"><span>{piece["n"]:02d}</span> {e(piece["title"])}</a></li>'
+        )
+    films = ""
+    if films_link:
+        films = '\n          <p><a href="/work/kairos-films/">Five client films</a></p>'
+    return f"""        <nav class="contents" aria-label="All the work">
+          <ol>
+{chr(10).join(items)}
+          </ol>{films}
+        </nav>"""
+
+
+def film_contents_html() -> str:
+    items = []
+    for film in FILMS:
+        items.append(
+            f'            <li><a href="#{e(film["slug"])}"><span>{e(film["runtime"])}</span> {e(film["title"])}</a></li>'
+        )
+    return f"""        <nav class="contents" aria-label="The five films">
+          <ol>
+{chr(10).join(items)}
+          </ol>
+        </nav>"""
+
+
+def study_html(piece: dict) -> str:
+    study = piece.get("study")
+    if not study:
+        return ""
+    return f"""        <figure class="study">
+          <video controls playsinline preload="metadata" poster="{e(bust(study["poster"]))}" width="{study["width"]}" height="{study["height"]}" aria-label="{e(study["label"])}">
+            <source src="{e(bust(study["file"]))}" type="video/mp4" />
+          </video>
+          <figcaption>{e(study["caption"])}</figcaption>
+        </figure>"""
+
+
 def hero_html(piece: dict) -> str:
     pair = piece.get("pair") or []
     if pair:
@@ -763,10 +812,12 @@ def render_piece(index: int, piece: dict) -> None:
         <h2>Synopsis</h2>
         <p class="synopsis">{e(piece["synopsis"])}</p>
 {frames_html(shot_frames(piece), piece.get("frame_row", ""))}
+{study_html(piece)}
 {actions_html(piece["actions"])}
         <nav class="story-nav" aria-label="More work">
-          {"".join(nav_bits)}
+          {"          ".join(nav_bits)}
         </nav>
+{contents_html()}
         </main>
       </div>
     </div>
@@ -828,8 +879,8 @@ def render_work_index() -> None:
           <header class="page-hero">
             <p class="eyebrow">Project 5 · Ten pieces</p>
             <h1>The record.</h1>
-            <p class="lede">Each piece is numbered. The page lists the year, the class if it had one, who did the work, the medium, and a synopsis of about one hundred words. Client films sit below the ten.</p>
-            <p class="story-actions"><a class="story-link" href="/work/the-studio/">The Studio</a><a class="story-link" href="/work/galactic-dash/">Galactic Dash</a><a class="story-link" href="/work/kairos-rack-cards/">Kairos Rack Cards</a><a class="story-link" href="/work/light-story-systems/">Light, Story, Systems</a><a class="story-link" href="/record/">All synopses on one page</a></p>
+            <p class="lede">Ten pieces, in order. Open a title, or scroll for the pictures. The clinic films are at the bottom of this page.</p>
+{contents_html()}
           </header>
           <section class="chapter">
             <div class="filters" role="group" aria-label="Filter by medium">
@@ -875,7 +926,8 @@ def render_films() -> None:
         <p><a class="back" href="/work/#client-films">← Work</a></p>
         <p class="meta">Client work · 2024–2025</p>
         <h1>Films for Kairos Rejuvenation</h1>
-        <p class="dek">Five films Aaron made for the Hagerstown clinic. They sit beside the ten numbered pieces.</p>
+        <p class="dek">Five films Aaron made for the Hagerstown clinic. They sit beside the ten numbered pieces. Pick a title to play it.</p>
+{film_contents_html()}
         <h2>Record</h2>
         <dl class="facts">
             <div><dt>Client</dt><dd>Kairos Rejuvenation</dd></div>
@@ -889,6 +941,7 @@ def render_films() -> None:
         <p class="synopsis">These are promotional films for the clinic. The titles are the titles on the files. Pictures include the lobby, treatment rooms, and ordinary life outdoors. Nothing here is a diagnosis, and Aaron does not prescribe. Press play on a film. Nothing starts on its own.</p>
 {chr(10).join(players)}
         <p class="story-actions"><a class="story-link" href="/work/kairos/">Kairos website</a></p>
+{contents_html(films_link=False)}
         </main>
       </div>
     </div>
@@ -1040,7 +1093,16 @@ def patch_home() -> None:
             <li><a href="/work/?lane=storyboard">Storyboards</a></li>
             <li><a href="/work/?lane=web">Web</a></li>
           </ul>"""
-    new_chips = """          <ul class="chips" aria-label="Categories">
+    new_chips = """          <ul class="chips" aria-label="Find the work">
+            <li><a href="/work/">All work</a></li>
+            <li><a href="/work/kairos-films/">Films</a></li>
+            <li><a href="/work/?lane=still">Stills</a></li>
+            <li><a href="/work/?lane=storyboard">Storyboards</a></li>
+            <li><a href="/work/?lane=web">Web</a></li>
+            <li><a href="/work/?lane=design">Design</a></li>
+            <li><a href="/work/?lane=game">Game</a></li>
+          </ul>"""
+    current_chips = """          <ul class="chips" aria-label="Categories">
             <li><a href="/work/?lane=still">Stills</a></li>
             <li><a href="/work/?lane=storyboard">Storyboards</a></li>
             <li><a href="/work/?lane=web">Web</a></li>
@@ -1057,6 +1119,8 @@ def patch_home() -> None:
         text = text.replace(old_chips, new_chips, 1)
     elif mid_chips in text:
         text = text.replace(mid_chips, new_chips, 1)
+    elif current_chips in text:
+        text = text.replace(current_chips, new_chips, 1)
     elif new_chips not in text:
         raise SystemExit("home chips block not found")
     text = text.replace(
@@ -1069,12 +1133,25 @@ def patch_home() -> None:
         "The studio, the Unity game, the clinic rack cards, and the short film. The other six pieces are on Work.",
         1,
     )
+    text = text.replace(
+        "The studio, the Unity game, the clinic rack cards, and the short film. The other six pieces are on Work.",
+        "Ten pieces, plus five films for the clinic. The picture beside this is a start. Every title is in the list.",
+        1,
+    )
     start = text.find('          <article class="piece')
     end = text.find('            <p class="more-work">')
     if start < 0 or end < 0:
         raise SystemExit("home piece block not found")
     selected = [piece for piece in PIECES if piece["n"] in (5, 8, 9, 10)]
-    block = "\n\n".join(card(piece, reveal=True) for piece in selected) + "\n"
+    first, rest = selected[0], selected[1:]
+    block = (
+        card(first, reveal=True)
+        + "\n"
+        + contents_html()
+        + "\n\n"
+        + "\n\n".join(card(piece, reveal=True) for piece in rest)
+        + "\n"
+    )
     text = text[:start] + block + text[end:]
     text = text.replace(
         '<p class="more-work"><a class="story-link" href="/work/">All work</a></p>',
@@ -1141,6 +1218,9 @@ def report() -> None:
             urls.append(frame[0])
         for item in piece.get("pair") or []:
             urls.append(item[0])
+        study = piece.get("study")
+        if study:
+            urls.append(study["poster"])
     for film in FILMS:
         urls.append(film["poster"])
     short = []
