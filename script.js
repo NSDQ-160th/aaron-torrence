@@ -310,13 +310,19 @@
       if (img.getAttribute("data-st") === "1") return;
       img.setAttribute("data-st", "1");
       if (!img.complete) {
-        img.addEventListener("load", function () {
-          ScrollTrigger.refresh();
-        }, { once: true });
+        img.addEventListener("load", scheduleRefresh, { once: true });
       }
     });
     bindGrove();
     ScrollTrigger.refresh();
+  }
+
+  var refreshTimer = 0;
+  function scheduleRefresh() {
+    window.clearTimeout(refreshTimer);
+    refreshTimer = window.setTimeout(function () {
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }, 120);
   }
 
   function redirectLegacyHash() {
@@ -432,6 +438,7 @@
       barba.init({
         preventRunning: true,
         timeout: 8000,
+        cacheFirstPage: true,
         prevent: function (data) {
           return blockBarba(data.el);
         },
@@ -444,12 +451,17 @@
             leave: function () {
               return washLeave();
             },
+            // The next page is inserted below the current one. Measuring it
+            // here leaves the new pieces invisible until a later refresh.
             enter: function () {
-              initPage();
-              return washEnter();
+              return Promise.resolve();
             },
           },
         ],
+      });
+      barba.hooks.after(function () {
+        initPage();
+        return washEnter();
       });
     } catch (error) {
       initPage();

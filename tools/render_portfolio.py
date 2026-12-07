@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import os
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
-ASSET = "2"
+ASSET = "3"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -631,7 +632,7 @@ def chrome(current: str) -> str:
 
 
 def foot() -> str:
-    return """    <footer class="footer">
+    return f"""    <footer class="footer">
       <p>© <span id="year">2026</span> Aaron Torrence · Hagerstown, Maryland</p>
       <nav aria-label="Footer">
         <a href="/work/">Work</a>
@@ -1119,8 +1120,8 @@ def patch_home() -> None:
         text = text.replace(old_home_foot, new_home_foot, 1)
     if "/public/stills/aaron-portrait.jpg" in text and (ROOT / "public/stills/aaron-portrait-grade.jpg").exists():
         text = text.replace("/public/stills/aaron-portrait.jpg", "/public/stills/aaron-portrait-grade.jpg")
-    text = text.replace('href="/styles.css"', f'href="/styles.css?v={ASSET}"')
-    text = text.replace('src="/script.js"', f'src="/script.js?v={ASSET}"')
+    text = re.sub(r'href="/styles\.css(?:\?v=[^"]*)?"', f'href="/styles.css?v={ASSET}"', text)
+    text = re.sub(r'src="/script\.js(?:\?v=[^"]*)?"', f'src="/script.js?v={ASSET}"', text)
     path.write_text(text, encoding="utf-8")
     print("index.html")
 
