@@ -473,13 +473,13 @@ FILMS = [
         "slug": "heros-journey",
         "title": "A Hero's Journey to Peak Health",
         "year": "2024",
-        "runtime": "8:25",
+        "runtime": "5:57",
         "width": 640,
         "height": 360,
         "file": "/public/films/heros-journey.mp4",
         "poster": "/public/films/heros-journey.jpg",
         "alt": "A man seated in the Kairos Rejuvenation lobby, with the clinic logo on the wall",
-        "note": "A longer film set in the clinic. This frame is a seated conversation in the lobby. It runs 8 minutes 25 seconds.",
+        "note": "A longer film set in the clinic. This frame is a seated conversation in the lobby. The full film runs 8 minutes 25 seconds. This cut stops at 5:57, on a pause.",
     },
     {
         "slug": "unwanted-hair",
@@ -843,7 +843,7 @@ def render_films() -> None:
             <div><dt>Class</dt><dd>None. This is client work, not a class exercise.</dd></div>
             <div><dt>Collaboration</dt><dd>Client work for Kairos Rejuvenation</dd></div>
             <div><dt>Contribution</dt><dd>Aaron Torrence produced these films for the clinic. The files do not list a separate crew. Dr. Kristina Torrence is Medical Director and co-owner. Aaron does not diagnose or prescribe.</dd></div>
-            <div><dt>Media</dt><dd>MP4, H.264 video with AAC audio. Four films run under a minute. A Hero's Journey to Peak Health runs 8 minutes 25 seconds.</dd></div>
+            <div><dt>Media</dt><dd>MP4, H.264 video with AAC audio. Four films run under a minute. A Hero's Journey to Peak Health is cut to 5 minutes 57 seconds. The full film runs 8 minutes 25 seconds.</dd></div>
         </dl>
         <h2>The films</h2>
         <p class="synopsis">These are promotional films for the clinic. The titles are the titles on the files. Pictures include the lobby, treatment rooms, and ordinary life outdoors. Nothing here is a diagnosis, and Aaron does not prescribe. Press play on a film. Nothing starts on its own.</p>
