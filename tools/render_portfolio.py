@@ -23,6 +23,7 @@ PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
 ASSET = "3"
+SHELL = "4"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -611,7 +612,7 @@ def head(title: str, description: str, path: str, image: str) -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v={ASSET}" />
+    <link rel="stylesheet" href="/styles.css?v={SHELL}" />
   </head>"""
 
 
@@ -645,7 +646,7 @@ def foot() -> str:
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
-  <script src="/script.js?v={ASSET}"></script>
+  <script src="/script.js?v={SHELL}"></script>
   </body>
 </html>
 """
@@ -1120,8 +1121,8 @@ def patch_home() -> None:
         text = text.replace(old_home_foot, new_home_foot, 1)
     if "/public/stills/aaron-portrait.jpg" in text and (ROOT / "public/stills/aaron-portrait-grade.jpg").exists():
         text = text.replace("/public/stills/aaron-portrait.jpg", "/public/stills/aaron-portrait-grade.jpg")
-    text = re.sub(r'href="/styles\.css(?:\?v=[^"]*)?"', f'href="/styles.css?v={ASSET}"', text)
-    text = re.sub(r'src="/script\.js(?:\?v=[^"]*)?"', f'src="/script.js?v={ASSET}"', text)
+    text = re.sub(r'href="/styles\.css(?:\?v=[^"]*)?"', f'href="/styles.css?v={SHELL}"', text)
+    text = re.sub(r'src="/script\.js(?:\?v=[^"]*)?"', f'src="/script.js?v={SHELL}"', text)
     path.write_text(text, encoding="utf-8")
     print("index.html")
 

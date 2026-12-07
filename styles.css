@@ -51,6 +51,15 @@ body::before {
   pointer-events: none;
   overflow: hidden;
 }
+.paper-light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
 .grove svg { width: 100%; height: 100%; display: block; }
 .grove-mid, .grove-branch, .grove-bird, .grove-leaf { transform-box: fill-box; }
 .grove-mid { transform-origin: 78% 100%; }
@@ -359,7 +368,15 @@ h2 {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.9s var(--ease);
+  transition: transform 0.9s var(--ease), scale 0.9s var(--ease);
+}
+html.motion .plate:not(.plate-full) img,
+html.motion .story-hero:not(.story-hero-full):not(.story-hero-top) > img {
+  scale: 1.05;
+  translate: 0 calc(var(--drift, 0) * 1px);
+}
+html.motion .pair img {
+  object-position: center calc(50% + var(--drift, 0) * 1px);
 }
 .plate-portrait img { object-position: 50% 18%; }
 .plate-top img { object-position: top center; }
@@ -372,6 +389,11 @@ h2 {
 .piece[data-lane="storyboard"] .plate img,
 .piece[data-lane="web"] .plate img { object-position: left top; }
 .plate:hover img, .plate:focus-visible img { transform: scale(1.035); }
+html.motion .plate:not(.plate-full):hover img,
+html.motion .plate:not(.plate-full):focus-visible img {
+  transform: none;
+  scale: 1.08;
+}
 .meta {
   margin: 0;
   color: var(--muted);
@@ -814,8 +836,10 @@ html.motion .reveal { opacity: 0; }
   .contact-list div:nth-child(2) { border-top: 1px solid var(--line); }
 }
 @media print {
-  .nav, .page-veil, .grove, .leaf, .tanzaku, .hero-wash, .story-nav, .filters, .footer { display: none !important; }
+  .nav, .page-veil, .grove, .paper-light, .leaf, .tanzaku, .hero-wash, .story-nav, .filters, .footer { display: none !important; }
   .piece, .reveal, html.motion .piece, html.motion .reveal { opacity: 1 !important; transform: none !important; }
+  .plate img, .story-hero img { scale: 1 !important; translate: none !important; }
+  .pair img { object-position: center !important; }
   .chapter, #work .piece, .stage, .story { min-height: 0; }
   a { text-decoration: underline; }
   body { background: #fff; }
@@ -826,7 +850,7 @@ html.motion .reveal { opacity: 0; }
     animation: none !important;
     transition: none !important;
   }
-  .page-veil { display: none; }
+  .page-veil, .paper-light { display: none; }
   html.motion .piece,
   html.motion .reveal { opacity: 1; }
 }
