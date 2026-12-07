@@ -226,6 +226,7 @@ PIECES = [
         ],
         "actions": [
             ("https://www.kairosrejuvenation.com", "Open the live site", False),
+            ("/work/kairos-films/", "Client films", False),
         ],
     },
     {
@@ -466,6 +467,70 @@ PIECES = [
     },
 ]
 
+# Client films. Not part of the ten numbered pieces. Years are the dates on the files.
+FILMS = [
+    {
+        "slug": "heros-journey",
+        "title": "A Hero's Journey to Peak Health",
+        "year": "2024",
+        "runtime": "8:25",
+        "width": 640,
+        "height": 360,
+        "file": "/public/films/heros-journey.mp4",
+        "poster": "/public/films/heros-journey.jpg",
+        "alt": "A man seated in the Kairos Rejuvenation lobby, with the clinic logo on the wall",
+        "note": "A longer film set in the clinic. This frame is a seated conversation in the lobby. It runs 8 minutes 25 seconds.",
+    },
+    {
+        "slug": "unwanted-hair",
+        "title": "Say Goodbye to Unwanted Hair at Kairos Rejuvenation",
+        "year": "2024",
+        "runtime": "0:35",
+        "width": 1280,
+        "height": 720,
+        "file": "/public/films/unwanted-hair.mp4",
+        "poster": "/public/films/unwanted-hair.jpg",
+        "alt": "Title card reading Diolaze Hair Removal, over a treatment-room scene",
+        "note": "A short promotion. The frame shows a hair-removal handpiece in a treatment room, with the treatment name on screen.",
+    },
+    {
+        "slug": "ipl-treatment",
+        "title": "Transform Your Skin with IPL Treatment",
+        "year": "2024",
+        "runtime": "0:16",
+        "width": 1280,
+        "height": 720,
+        "file": "/public/films/ipl-treatment.mp4",
+        "poster": "/public/films/ipl-treatment.jpg",
+        "alt": "A gloved hand holding an IPL handpiece above a person's hand, with the words Rejuvenate Your Skin",
+        "note": "A short promotion. A gloved hand holds an IPL handpiece, and the clinic name sits in the corner.",
+    },
+    {
+        "slug": "celebrate-health",
+        "title": "Celebrate Health and Joy",
+        "year": "2024",
+        "runtime": "0:29",
+        "width": 1280,
+        "height": 720,
+        "file": "/public/films/celebrate-health.mp4",
+        "poster": "/public/films/celebrate-health.jpg",
+        "alt": "A child sitting on a backyard slip-and-slide, with a short line of type over the frame",
+        "note": "A short film of ordinary life outdoors. This frame is a child on a slip-and-slide.",
+    },
+    {
+        "slug": "harvesting-joy",
+        "title": "Harvesting Joy: Nourishing Life from the Inside Out",
+        "year": "2025",
+        "runtime": "0:27",
+        "width": 1280,
+        "height": 720,
+        "file": "/public/films/harvesting-joy.mp4",
+        "poster": "/public/films/harvesting-joy.jpg",
+        "alt": "A child holding fruit beside a citrus tree, with a line about nourishment on screen",
+        "note": "A short film in a garden. This frame is a child holding fruit beside a citrus tree.",
+    },
+]
+
 GOALS = (
     "I am building a practice that can hold a frame, a site, and the system that lets a small "
     "business repeat that standard. The path runs through television and film, including BET, "
@@ -544,7 +609,7 @@ def chrome(current: str) -> str:
       <a class="mark" href="/">Aaron Torrence</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
-        {item("/work/", "Work", "work")}{item("/about/", "About", "about")}{item("/contact/", "Contact", "contact")}
+        {item("/work/", "Work", "work")}{item("/work/kairos-films/", "Films", "films")}{item("/about/", "About", "about")}{item("/contact/", "Contact", "contact")}
       </nav>
     </header>
     <div class="page-veil" aria-hidden="true"></div>"""
@@ -555,6 +620,7 @@ def foot() -> str:
       <p>© <span id="year">2026</span> Aaron Torrence · Hagerstown, Maryland</p>
       <nav aria-label="Footer">
         <a href="/work/">Work</a>
+        <a href="/work/kairos-films/">Films</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/record/">Record</a>
@@ -688,9 +754,32 @@ def card(piece: dict, reveal: bool) -> str:
           </article>"""
 
 
+def film_card(film: dict) -> str:
+    return f"""            <a class="film-card" href="/work/kairos-films/#{e(film["slug"])}">
+              {img_tag(film["poster"], film["alt"])}
+              <p class="meta">{e(film["runtime"])} · {e(film["year"])}</p>
+              <h3>{e(film["title"])}</h3>
+            </a>"""
+
+
+def films_section() -> str:
+    cards = "\n".join(film_card(film) for film in FILMS)
+    return f"""          <section class="chapter" id="client-films">
+            <div class="chapter-head">
+              <p class="eyebrow">Client work · beside the ten</p>
+              <h2>Films for Kairos Rejuvenation.</h2>
+              <p>Five films Aaron made for the clinic. They are not numbered with the ten pieces. Dr. Kristina Torrence is Medical Director. Aaron does not diagnose or prescribe.</p>
+            </div>
+            <div class="film-grid">
+{cards}
+            </div>
+            <p class="story-actions"><a class="story-link" href="/work/kairos-films/">Play the films</a></p>
+          </section>"""
+
+
 def render_work_index() -> None:
     cards = "\n\n".join(card(piece, reveal=False) for piece in PIECES)
-    description = "Ten numbered pieces by Aaron Torrence, with year, medium, contribution, and a synopsis on each page."
+    description = "Ten numbered pieces by Aaron Torrence, with year, medium, contribution, and a synopsis on each page. Client films for Kairos sit below the ten."
     body = f"""{head("Work — Aaron Torrence", description, "/work/", "/public/og.jpg")}
   <body>
 {chrome("work")}
@@ -700,7 +789,7 @@ def render_work_index() -> None:
           <header class="page-hero">
             <p class="eyebrow">Project 5 · Ten pieces</p>
             <h1>The record.</h1>
-            <p class="lede">Each piece is numbered. The page lists the year, the class if it had one, who did the work, the medium, and a synopsis of about one hundred words.</p>
+            <p class="lede">Each piece is numbered. The page lists the year, the class if it had one, who did the work, the medium, and a synopsis of about one hundred words. Client films sit below the ten.</p>
             <p class="story-actions"><a class="story-link" href="/record/">All synopses on one page</a></p>
           </header>
           <section class="chapter">
@@ -715,11 +804,56 @@ def render_work_index() -> None:
             </div>
 {cards}
           </section>
+{films_section()}
         </main>
       </div>
     </div>
 {foot()}"""
     write(ROOT / "work" / "index.html", body)
+
+
+def render_films() -> None:
+    players = []
+    for film in FILMS:
+        players.append(
+            f"""        <article class="film" id="{e(film["slug"])}">
+          <p class="meta">{e(film["runtime"])} · {e(film["year"])} · {film["width"]}×{film["height"]}</p>
+          <h2>{e(film["title"])}</h2>
+          <p>{e(film["note"])}</p>
+          <video controls playsinline preload="metadata" poster="{e(film["poster"])}" width="{film["width"]}" height="{film["height"]}" aria-label="{e(film["title"])}">
+            <source src="{e(film["file"])}" type="video/mp4" />
+          </video>
+        </article>"""
+        )
+    description = "Five films Aaron Torrence made for Kairos Rejuvenation. Client work, separate from the ten numbered pieces."
+    body = f"""{head("Films for Kairos Rejuvenation — Aaron Torrence", description, "/work/kairos-films/", FILMS[0]["poster"])}
+  <body>
+{chrome("films")}
+    <div data-barba="wrapper">
+      <div data-barba="container" data-barba-namespace="story">
+        <main id="content" class="story" tabindex="-1">
+        <p><a class="back" href="/work/#client-films">← Work</a></p>
+        <p class="meta">Client work · 2024–2025</p>
+        <h1>Films for Kairos Rejuvenation</h1>
+        <p class="dek">Five films Aaron made for the Hagerstown clinic. They sit beside the ten numbered pieces.</p>
+        <h2>Record</h2>
+        <dl class="facts">
+            <div><dt>Client</dt><dd>Kairos Rejuvenation</dd></div>
+            <div><dt>Year</dt><dd>2024–2025, from the dates on the files</dd></div>
+            <div><dt>Class</dt><dd>None. This is client work, not a class exercise.</dd></div>
+            <div><dt>Collaboration</dt><dd>Client work for Kairos Rejuvenation</dd></div>
+            <div><dt>Contribution</dt><dd>Aaron Torrence produced these films for the clinic. The files do not list a separate crew. Dr. Kristina Torrence is Medical Director and co-owner. Aaron does not diagnose or prescribe.</dd></div>
+            <div><dt>Media</dt><dd>MP4, H.264 video with AAC audio. Four films run under a minute. A Hero's Journey to Peak Health runs 8 minutes 25 seconds.</dd></div>
+        </dl>
+        <h2>The films</h2>
+        <p class="synopsis">These are promotional films for the clinic. The titles are the titles on the files. Pictures include the lobby, treatment rooms, and ordinary life outdoors. Nothing here is a diagnosis, and Aaron does not prescribe. Press play on a film. Nothing starts on its own.</p>
+{chr(10).join(players)}
+        <p class="story-actions"><a class="story-link" href="/work/kairos/">Kairos website</a></p>
+        </main>
+      </div>
+    </div>
+{foot()}"""
+    write(ROOT / "work" / "kairos-films" / "index.html", body)
 
 
 def render_about() -> None:
@@ -893,6 +1027,18 @@ def patch_home() -> None:
         '<p class="more-work"><a class="story-link" href="/work/">All ten pieces</a></p>',
         1,
     )
+    old_more = '<p class="more-work"><a class="story-link" href="/work/">All ten pieces</a></p>'
+    new_more = '<p class="more-work"><a class="story-link" href="/work/">All ten pieces</a><a class="story-link" href="/work/kairos-films/">Client films</a></p>'
+    if old_more in text:
+        text = text.replace(old_more, new_more, 1)
+    elif "kairos-films" not in text:
+        raise SystemExit("home more-work block not found")
+    old_nav = '<a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a>'
+    new_nav = '<a href="/work/">Work</a><a href="/work/kairos-films/">Films</a><a href="/about/">About</a><a href="/contact/">Contact</a>'
+    if old_nav in text:
+        text = text.replace(old_nav, new_nav, 1)
+    elif "/work/kairos-films/" not in text:
+        raise SystemExit("home nav block not found")
     old_contact = """              <p class="section-lede">A cut, a still, a company, or a question. Start with Aaron.</p>
               <p><a class="button" href="/contact/">Let’s talk</a></p>"""
     new_contact = """              <p class="section-lede">A cut, a still, a company, or a question. Start with Aaron.</p>
@@ -905,9 +1051,20 @@ def patch_home() -> None:
     # Footer on the home page is hand-written. Match the other pages.
     text = text.replace(
         "<p>© <span id=\"year\">2026</span> Aaron Torrence.</p>\n      <nav aria-label=\"Footer\">\n        <a href=\"/work/\">Work</a>\n        <a href=\"/about/\">About</a>\n        <a href=\"/contact/\">Contact</a>\n      </nav>",
-        "<p>© <span id=\"year\">2026</span> Aaron Torrence · Hagerstown, Maryland</p>\n      <nav aria-label=\"Footer\">\n        <a href=\"/work/\">Work</a>\n        <a href=\"/about/\">About</a>\n        <a href=\"/contact/\">Contact</a>\n        <a href=\"/record/\">Record</a>\n      </nav>",
+        "<p>© <span id=\"year\">2026</span> Aaron Torrence · Hagerstown, Maryland</p>\n      <nav aria-label=\"Footer\">\n        <a href=\"/work/\">Work</a>\n        <a href=\"/work/kairos-films/\">Films</a>\n        <a href=\"/about/\">About</a>\n        <a href=\"/contact/\">Contact</a>\n        <a href=\"/record/\">Record</a>\n      </nav>",
         1,
     )
+    old_home_foot = """        <a href="/work/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/record/">Record</a>"""
+    new_home_foot = """        <a href="/work/">Work</a>
+        <a href="/work/kairos-films/">Films</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/record/">Record</a>"""
+    if old_home_foot in text:
+        text = text.replace(old_home_foot, new_home_foot, 1)
     path.write_text(text, encoding="utf-8")
     print("index.html")
 
@@ -930,6 +1087,11 @@ def report() -> None:
         "/public/files/yosemite.jpg",
         "/public/files/site-storyboard.jpg",
         "/public/files/light-story-systems.jpg",
+        "/public/films/heros-journey.jpg",
+        "/public/films/unwanted-hair.jpg",
+        "/public/films/ipl-treatment.jpg",
+        "/public/films/celebrate-health.jpg",
+        "/public/films/harvesting-joy.jpg",
     ]:
         width, height = dims(url)
         if min(width, height) < 400:
@@ -944,6 +1106,7 @@ def main() -> None:
     for index, piece in enumerate(PIECES):
         render_piece(index, piece)
     render_work_index()
+    render_films()
     render_about()
     render_contact()
     render_record()

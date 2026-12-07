@@ -35,4 +35,4 @@ The GitHub Action assembles a `_site` folder (the root HTML plus `public/`) and 
 
 Static HTML, CSS, and JS. GSAP, ScrollTrigger, and Barba.js load from a CDN. No framework and no WebGL stage.
 
-The About portrait is `public/stills/aaron-portrait.jpg`. Project 5 is ten numbered pieces. Synopses and the career-goals paragraph live on the pages, and a single reading copy is at `/record/`.
+The About portrait is `public/stills/aaron-portrait.jpg`. Project 5 is ten numbered pieces. Synopses and the career-goals paragraph live on the pages, and a single reading copy is at `/record/`. Five Kairos client films, separate from those ten, are at `/work/kairos-films/`.
