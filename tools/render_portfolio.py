@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
+ASSET = "2"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -558,9 +559,15 @@ GOALS = (
 
 
 def dims(url: str) -> tuple[int, int]:
-    path = ROOT / url.lstrip("/")
+    path = ROOT / url.split("?", 1)[0].lstrip("/")
     with Image.open(path) as image:
         return image.size
+
+
+def bust(url: str) -> str:
+    if not url or url.startswith(("http://", "https://", "data:")) or "?" in url:
+        return url
+    return f"{url}?v={ASSET}"
 
 
 def shot_frames(piece: dict) -> list[tuple[str, str, str]]:
@@ -573,7 +580,7 @@ def shot_frames(piece: dict) -> list[tuple[str, str, str]]:
 
 def head(title: str, description: str, path: str, image: str) -> str:
     canonical = SITE + path
-    image_url = image if image.startswith("http") else SITE + image
+    image_url = image if image.startswith("http") else SITE + bust(image)
     return f"""<!doctype html>
 <html lang="en">
   <head>
@@ -603,7 +610,7 @@ def head(title: str, description: str, path: str, image: str) -> str:
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v={ASSET}" />
   </head>"""
 
 
@@ -637,7 +644,7 @@ def foot() -> str:
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
-  <script src="/script.js"></script>
+  <script src="/script.js?v={ASSET}"></script>
   </body>
 </html>
 """
@@ -645,7 +652,7 @@ def foot() -> str:
 
 def img_tag(url: str, alt: str) -> str:
     width, height = dims(url)
-    return f'<img src="{e(url)}" alt="{e(alt)}" width="{width}" height="{height}" />'
+    return f'<img src="{e(bust(url))}" alt="{e(alt)}" width="{width}" height="{height}" />'
 
 
 def facts(piece: dict) -> str:
@@ -697,8 +704,8 @@ def hero_html(piece: dict) -> str:
     hero_class = "story-hero " + piece["hero"] if piece["hero"] else "story-hero"
     if piece.get("video"):
         return f"""        <figure class="{hero_class}">
-          <video controls playsinline preload="metadata" poster="{e(piece["image"])}" width="{piece["video_width"]}" height="{piece["video_height"]}" aria-label="{e(piece["title"])}">
-            <source src="{e(piece["video"])}" type="video/mp4" />
+          <video controls playsinline preload="metadata" poster="{e(bust(piece["image"]))}" width="{piece["video_width"]}" height="{piece["video_height"]}" aria-label="{e(piece["title"])}">
+            <source src="{e(bust(piece["video"]))}" type="video/mp4" />
           </video>
         </figure>"""
     return f"""        <figure class="{hero_class}">
@@ -820,7 +827,7 @@ def render_work_index() -> None:
             <p class="eyebrow">Project 5 · Ten pieces</p>
             <h1>The record.</h1>
             <p class="lede">Each piece is numbered. The page lists the year, the class if it had one, who did the work, the medium, and a synopsis of about one hundred words. Client films sit below the ten.</p>
-            <p class="story-actions"><a class="story-link" href="/record/">All synopses on one page</a></p>
+            <p class="story-actions"><a class="story-link" href="/work/the-studio/">The Studio</a><a class="story-link" href="/work/galactic-dash/">Galactic Dash</a><a class="story-link" href="/work/kairos-rack-cards/">Kairos Rack Cards</a><a class="story-link" href="/work/light-story-systems/">Light, Story, Systems</a><a class="story-link" href="/record/">All synopses on one page</a></p>
           </header>
           <section class="chapter">
             <div class="filters" role="group" aria-label="Filter by medium">
@@ -1036,9 +1043,18 @@ def patch_home() -> None:
             <li><a href="/work/?lane=storyboard">Storyboards</a></li>
             <li><a href="/work/?lane=web">Web</a></li>
             <li><a href="/work/?lane=design">Design</a></li>
+            <li><a href="/work/?lane=game">Game</a></li>
+          </ul>"""
+    mid_chips = """          <ul class="chips" aria-label="Categories">
+            <li><a href="/work/?lane=still">Stills</a></li>
+            <li><a href="/work/?lane=storyboard">Storyboards</a></li>
+            <li><a href="/work/?lane=web">Web</a></li>
+            <li><a href="/work/?lane=design">Design</a></li>
           </ul>"""
     if old_chips in text:
         text = text.replace(old_chips, new_chips, 1)
+    elif mid_chips in text:
+        text = text.replace(mid_chips, new_chips, 1)
     elif new_chips not in text:
         raise SystemExit("home chips block not found")
     text = text.replace(
@@ -1046,11 +1062,16 @@ def patch_home() -> None:
         "Four of the ten pieces. Each one is numbered, with the year, the medium, and the contribution, on its own page.",
         1,
     )
+    text = text.replace(
+        "Four of the ten pieces. Each one is numbered, with the year, the medium, and the contribution, on its own page.",
+        "The studio, the Unity game, the clinic rack cards, and the short film. The other six pieces are on Work.",
+        1,
+    )
     start = text.find('          <article class="piece')
     end = text.find('            <p class="more-work">')
     if start < 0 or end < 0:
         raise SystemExit("home piece block not found")
-    selected = [piece for piece in PIECES if piece["n"] in (1, 2, 3, 4)]
+    selected = [piece for piece in PIECES if piece["n"] in (5, 8, 9, 10)]
     block = "\n\n".join(card(piece, reveal=True) for piece in selected) + "\n"
     text = text[:start] + block + text[end:]
     text = text.replace(
@@ -1098,6 +1119,8 @@ def patch_home() -> None:
         text = text.replace(old_home_foot, new_home_foot, 1)
     if "/public/stills/aaron-portrait.jpg" in text and (ROOT / "public/stills/aaron-portrait-grade.jpg").exists():
         text = text.replace("/public/stills/aaron-portrait.jpg", "/public/stills/aaron-portrait-grade.jpg")
+    text = text.replace('href="/styles.css"', f'href="/styles.css?v={ASSET}"')
+    text = text.replace('src="/script.js"', f'src="/script.js?v={ASSET}"')
     path.write_text(text, encoding="utf-8")
     print("index.html")
 
