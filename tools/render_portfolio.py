@@ -244,8 +244,8 @@ PIECES = [
             "The lower crop stays with the jacket and the pack. The series is about winter light and "
             "a body that went outside: bare branches, a bright sky, and gear that says the walk already "
             "happened. Nothing is pulled from another day. One exposure, read three ways, shows how a "
-            "crop changes what a still says. The same walk is sequenced for a different question in "
-            "Movement and Recovery Environments."
+            "crop changes what a still says. The three frames stay with that one walk, from the "
+            "branches to the pack."
         ),
         "image": "/public/stills/aaron-woods-grade.jpg",
         "alt": "Aaron Torrence in a winter woods, bare trees behind him",
@@ -498,8 +498,8 @@ FILMS = [
         "runtime": "0:35",
         "width": 1280,
         "height": 720,
-        "file": "/public/films/unwanted-hair.mp4",
-        "poster": "/public/films/unwanted-hair.jpg",
+        "file": "/public/films/unwanted-hair.mp4?v=4",
+        "poster": "/public/films/unwanted-hair.jpg?v=4",
         "alt": "Title card reading Diolaze Hair Removal, over a treatment-room scene",
         "note": "A short promotion. The frame shows a hair-removal handpiece in a treatment room, with the treatment name on screen.",
     },
