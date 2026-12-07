@@ -363,6 +363,12 @@ h2 {
 }
 .plate-portrait img { object-position: 50% 18%; }
 .plate-top img { object-position: top center; }
+.plate-full img {
+  object-fit: contain;
+  object-position: center;
+  aspect-ratio: 3 / 4;
+  background: #f4efe6;
+}
 .piece[data-lane="storyboard"] .plate img,
 .piece[data-lane="web"] .plate img { object-position: left top; }
 .plate:hover img, .plate:focus-visible img { transform: scale(1.035); }
@@ -570,6 +576,41 @@ h2 {
 .story-hero img { width: 100%; max-height: 78vh; object-fit: cover; object-position: center; }
 .story-hero-portrait img { object-position: 50% 16%; max-height: 82vh; }
 .story-hero-top img { object-position: top center; object-fit: contain; background: #10141c; max-height: none; }
+.story-hero-full {
+  display: flex;
+  justify-content: center;
+  background: #f4efe6;
+}
+.story-hero-full img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 92vh;
+  object-fit: contain;
+  object-position: center;
+}
+.story-hero video { width: 100%; height: auto; display: block; background: #1c1917; }
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.4rem 0 1.4rem;
+}
+.pair figure { margin: 0; }
+.pair img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 5 / 4;
+  background: #ddd6c8;
+}
+.pair figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 .story-actions {
   display: flex;
   flex-wrap: wrap;
@@ -602,6 +643,10 @@ html.is-transitioning .page-veil { pointer-events: auto; }
   display: grid;
   gap: 1rem;
   margin-top: 1.8rem;
+}
+.frame-row.rack {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
 }
 .frame img { width: 100%; border-radius: 2px; }
 .frame figcaption {
@@ -740,6 +785,8 @@ html.motion .reveal { opacity: 0; }
 
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(2.7rem, 11vw, 3.6rem); }
+  .pair { grid-template-columns: 1fr; }
+  .pair img { aspect-ratio: auto; object-fit: contain; }
   .hero .statement { font-size: clamp(1.7rem, 7vw, 2.4rem); max-width: 16ch; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .nav-links {

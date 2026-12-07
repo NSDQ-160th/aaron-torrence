@@ -2,7 +2,7 @@
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lanes = ["all", "still", "storyboard", "web", "design", "identity", "process"];
+  var lanes = ["all", "still", "storyboard", "web", "design", "game", "identity", "process"];
   var storyRoutes = {
     "health-wellness": "/work/health-wellness/",
     kairos: "/work/kairos/",
@@ -11,8 +11,10 @@
     "the-studio": "/work/the-studio/",
     "beside-the-lamp": "/work/beside-the-lamp/",
     yosemite: "/work/yosemite/",
-    "portfolio-structure": "/work/portfolio-structure/",
-    "movement-and-recovery": "/work/movement-and-recovery/",
+    "galactic-dash": "/work/galactic-dash/",
+    "kairos-rack-cards": "/work/kairos-rack-cards/",
+    "portfolio-structure": "/work/galactic-dash/",
+    "movement-and-recovery": "/work/kairos-rack-cards/",
     "light-story-systems": "/work/light-story-systems/",
   };
   var navBound = false;

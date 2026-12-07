@@ -51,7 +51,9 @@ def save_jpeg(image: Image.Image, path: Path, min_edge: int = 400) -> None:
 
 
 def make_images() -> None:
-    woods_path = PUBLIC / "stills" / "aaron-woods.webp"
+    woods_path = PUBLIC / "stills" / "aaron-woods-grade.jpg"
+    if not woods_path.exists():
+        woods_path = PUBLIC / "stills" / "aaron-woods.webp"
     woods = ImageOps.exif_transpose(Image.open(woods_path)).convert("RGB")
     width, height = woods.size
     upper_h = max(480, int(height * 0.46))
@@ -60,9 +62,6 @@ def make_images() -> None:
     lower = woods.crop((0, height - lower_h, width, height))
     save_jpeg(upper, FILES / "bare-trees-branches.jpg")
     save_jpeg(lower, FILES / "bare-trees-gear.jpg")
-    save_jpeg(upper, FILES / "movement-trees.jpg")
-    save_jpeg(woods, FILES / "movement-figure.jpg")
-    save_jpeg(lower, FILES / "movement-pack.jpg")
 
     poster_src = Path(
         "/Users/Maverick/Desktop/UMGC/Fall 2026/Illustrator Class/project4/Aaron Torrence National Parks Poster.png"
@@ -75,9 +74,6 @@ def make_images() -> None:
     else:
         poster = poster.convert("RGB")
     save_jpeg(poster, FILES / "yosemite.jpg")
-
-    draw_storyboard(FILES / "site-storyboard.jpg")
-    draw_process(FILES / "light-story-systems.jpg")
 
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.ImageFont, width: int) -> list[str]:
@@ -249,7 +245,7 @@ PIECES = [
             "crop changes what a still says. The same walk is sequenced for a different question in "
             "Movement and Recovery Environments."
         ),
-        "image": "/public/stills/aaron-woods.webp",
+        "image": "/public/stills/aaron-woods-grade.jpg",
         "alt": "Aaron Torrence in a winter woods, bare trees behind him",
         "plate": "plate-portrait",
         "hero": "story-hero-portrait",
@@ -279,7 +275,7 @@ PIECES = [
             "is the work. It asks a viewer to look at the instrument as an object with weight, not as "
             "a logo for a production."
         ),
-        "image": "/public/stills/irix-65.webp",
+        "image": "/public/stills/irix-65-grade.jpg",
         "alt": "Black and white still of an Irix 65mm lens on a Lumix, on a table",
         "plate": "",
         "hero": "",
@@ -297,19 +293,19 @@ PIECES = [
         "year": "2026",
         "klass": "None.",
         "collab": "Individual",
-        "contribution": "Aaron Torrence made the card. It is an identity exploration. The public name of the studio is still open, and that open name is the subject of the piece.",
-        "media": "Identity exploration. One digital card.",
-        "blurb": "An identity exploration. A working title on a black card, while the public name is still open.",
+        "contribution": "Aaron Torrence directed this studio still from his own portrait. It shows the working room he wants a client to picture: a cinema camera, a green screen, storyboards, and projects on the wall. It is not a photograph of a rented stage.",
+        "media": "Studio still. One directed photograph of a small home film room.",
+        "blurb": "A small home studio: a cinema camera, a green screen, storyboards, and work in progress on the wall.",
         "synopsis": (
-            "The Studio is an identity exploration made while the public name is still open. The card "
-            "is the piece: a black field and a working title, with no pretend logo. It draws a boundary. "
-            "This website is the studio for film, stills, storyboards, and the companies those skills "
-            "made possible. Kairos Rejuvenation is a separate venture and has its own chapter. Leaving "
-            "the name provisional lets the work be judged before a wordmark hardens around it. The "
-            "exploration is complete. The name is not a finished trademark, and it is not presented as one."
+            "The Studio is a still of a small home film room, made so a client can see the practice "
+            "before a project starts. Aaron stands with a cinema camera on a tripod. A green screen is "
+            "lit behind him. Storyboard frames and working stills cover the wall, and a monitor holds "
+            "color bars where a timeline would sit. The piece communicates a working room: light, a "
+            "camera, pictures in progress, and a place to shoot. It is a directed studio still for this "
+            "portfolio, built from his portrait. It is not a photograph of a rented stage."
         ),
         "image": "/public/files/the-studio.jpg",
-        "alt": "Black card reading Working name, The studio",
+        "alt": "Aaron Torrence in a small home studio, beside a cinema camera and a green screen",
         "plate": "",
         "hero": "",
         "tags": ["Identity", "Individual"],
@@ -324,21 +320,26 @@ PIECES = [
         "year": "2026",
         "klass": "None.",
         "collab": "Individual",
-        "contribution": "Aaron Torrence is the subject and the photographer. One interior frame. No other contributor.",
-        "media": "Photography. One color portrait.",
-        "blurb": "One interior portrait. A floor lamp, warm window light, and a plaid shirt against a patterned wall.",
+        "contribution": "Aaron Torrence is the subject and the photographer of the original portrait. The animated avatar was made from that same photograph, keeping his face, cap, plaid shirt, pose, and the lamp.",
+        "media": "Photography and an animated-style avatar. The original portrait beside the anime still.",
+        "blurb": "The photograph beside a Japanese anime avatar drawn from it, so a client can see the person and the character.",
         "synopsis": (
-            "Beside the Lamp is a single interior portrait. Aaron sits in a plaid shirt and cap, turned "
-            "toward the window, with a floor lamp taking the left side of the frame and a patterned wall "
-            "behind him. The light is warm and directional. The lamp is both a source and a shape, so "
-            "the portrait is also a small study of practical light indoors. It communicates a person at "
-            "rest. It is not a production still and not a clinic photograph. One frame is the whole piece. "
-            "The same picture is the portrait on the about page."
+            "Beside the Lamp sets one interior photograph next to an animated avatar drawn from it. "
+            "In the photograph, Aaron sits in a cap and plaid shirt beside a floor lamp, with warm "
+            "window light and a patterned wall. The avatar keeps that pose, that lamp, and that face, "
+            "and redraws them as a Japanese anime still. Shown together, the pair tells a client that "
+            "a real person can become a character without losing who they are. The photograph is the "
+            "source. The avatar is the translation. One frame is not a substitute for the other. "
+            "A finished print of this same sitting is the portrait on About."
         ),
         "image": "/public/stills/aaron-portrait.jpg",
         "alt": "Aaron Torrence, in a cap and plaid shirt, beside a floor lamp",
         "plate": "plate-portrait",
-        "hero": "story-hero-portrait",
+        "hero": "",
+        "pair": [
+            ("/public/stills/aaron-portrait.jpg", "The original photograph of Aaron Torrence beside a floor lamp", "Photograph"),
+            ("/public/files/beside-the-lamp-anime.jpg", "Japanese anime avatar of Aaron Torrence beside the same lamp", "Animated avatar"),
+        ],
         "tags": ["Photography", "Individual"],
         "frames": [],
         "actions": [],
@@ -356,86 +357,84 @@ PIECES = [
         "blurb": "An 11-by-17 Yosemite poster from WDDE 320, drawn to read like a vintage park print.",
         "synopsis": (
             "Yosemite is an 11-by-17 poster from Illustration Graphics, built to read like a vintage "
-            "national-park print. Half Dome, the falls, the river, and the pines carry the place, and "
-            "the park name sits in the trees at the bottom. A short palette does the work: teal sky, "
-            "warm light on the rock, cyan water, a bear badge for California, and a pine standing in "
-            "for the letter I in the title. The poster communicates a place from across a room. It is "
-            "graphic on purpose, closer to older park prints than to a photograph. The order is the "
-            "badge, the dome, the water, then the title."
+            "national-park print. The full poster is shown here, from the bear badge at the top to the "
+            "park name along the bottom. Half Dome, the falls, the river, and the pines carry the place. "
+            "A short palette does the work: teal sky, warm light on the rock, cyan water, and a pine "
+            "standing in for the letter I in the title. It communicates a place from across a room, "
+            "closer to older park prints than to a photograph. The order is the badge, the dome, "
+            "the water, then the title."
         ),
         "image": "/public/files/yosemite.jpg",
-        "alt": "Yosemite poster with Half Dome, the falls, the river, and the park name along the bottom",
-        "plate": "plate-portrait",
-        "hero": "story-hero-portrait",
+        "alt": "Full Yosemite poster, from the bear badge at the top to the park name along the bottom",
+        "plate": "plate-full",
+        "hero": "story-hero-full",
         "tags": ["Poster", "Individual", "WDDE 320"],
         "frames": [],
         "actions": [],
     },
     {
         "n": 8,
-        "slug": "portfolio-structure",
-        "lane": "web",
-        "title": "Portfolio Site Structure",
+        "slug": "galactic-dash",
+        "lane": "game",
+        "title": "Galactic Dash",
         "year": "2026",
-        "klass": "WDDE 495, Project 5.",
+        "klass": "CMST 315, Game Design, Project 4. Built in Unity.",
         "collab": "Individual",
-        "contribution": "Aaron Torrence designed the information architecture and built the static pages: home, work index, project pages, about, and contact. The storyboard frames and the screenshots are of this site.",
-        "media": "Web design. A storyboard of five frames, plus screenshots of the built pages when those files are present.",
-        "blurb": "The structure of this portfolio: a five-frame storyboard, then screenshots of the pages a visitor actually gets.",
+        "contribution": "Aaron Torrence designed Galactic Dash and built the Unity project: ship control, asteroids and enemy drones, collectible stars, score and lives, and the Project 4 playable build. Course-library models and sounds are materials inside the project.",
+        "media": "Unity game. A screenshot of the running Mac build, plus the original design sketch.",
+        "blurb": "A top-down Unity game. Fly the ship, collect stars, and dodge what falls from the top of the screen.",
         "synopsis": (
-            "Portfolio Site Structure is this website, shown as a sequence a stranger can follow. "
-            "The storyboard names five stops: home, the ten-piece index, a project page, about, and "
-            "contact. Screenshots beside it are the built pages, not a second design. What the piece "
-            "communicates is order. The first screens teach a visitor what the studio does, and each "
-            "project page keeps the number, the year, the medium, the contribution, and a synopsis "
-            "in the same place. The site is static HTML, CSS, and JavaScript. It opens in a browser "
-            "on a PC or a Mac without a build step or a special player."
+            "Galactic Dash is a top-down space game from CMST 315 Game Design, built in Unity and "
+            "finished as a playable Mac build. The player flies a ship with the arrow keys or W, A, S, "
+            "and D, dodging asteroids and enemy drones while collecting stars. The score rises as stars "
+            "are gathered and time passes. The run ends when the ship collides and no lives remain. "
+            "What the piece communicates is a complete loop: move, survive, collect, and fail in a way "
+            "a player can feel. The pencil sketch is the first plan. The screenshot is the Project 4 "
+            "build running."
         ),
-        "image": "/public/files/site-storyboard.jpg",
-        "alt": "Storyboard of five frames: Home, Work, Piece, About, and Contact",
+        "image": "/public/files/galactic-dash.jpg",
+        "alt": "Yellow spaceship in Galactic Dash, flying through open space with blue shots behind it",
         "plate": "",
         "hero": "",
-        "tags": ["Web", "Individual", "WDDE 495"],
-        "frames": [],
-        "actions": [],
-        "shots": [
-            ("/public/files/site-home.jpg", "Screenshot of the home page", "Home"),
-            ("/public/files/site-work.jpg", "Screenshot of the work index", "Work"),
-            ("/public/files/site-piece.jpg", "Screenshot of a project page", "Piece"),
-            ("/public/files/site-about.jpg", "Screenshot of the about page", "About"),
-            ("/public/files/site-contact.jpg", "Screenshot of the contact page", "Contact"),
+        "tags": ["Game", "Individual", "CMST 315"],
+        "frames": [
+            ("/public/files/galactic-dash-sketch.jpg", "Pencil sketch of Galactic Dash, a top-down ship, stars, and asteroids", "Design sketch"),
         ],
+        "actions": [],
     },
     {
         "n": 9,
-        "slug": "movement-and-recovery",
-        "lane": "still",
-        "title": "Movement and Recovery Environments",
+        "slug": "kairos-rack-cards",
+        "lane": "design",
+        "title": "Kairos Rack Cards",
         "year": "2026",
-        "klass": "None. Included in the WDDE 495 portfolio from an existing photograph.",
-        "collab": "Individual",
-        "contribution": "Aaron Torrence made the photograph on a winter walk and sequenced the three crops. No clinic, no patient, and no second photographer.",
-        "media": "Photography series. Three frames from one winter trail: trees, figure, pack.",
-        "blurb": "A short photography series from one winter trail. Trees, the figure in that landscape, and the pack.",
+        "klass": "None. Client print work for Kairos Rejuvenation.",
+        "collab": "Collaborative",
+        "contribution": "Aaron Torrence designed the five rack cards: the poster treatments, the type, and the layout. Dr. Kristina Torrence is the physician named on the cards and the Medical Director. Aaron does not diagnose or prescribe.",
+        "media": "Print. Five movie-poster rack cards for the clinic.",
+        "blurb": "Five rack cards for Kairos Rejuvenation, each treated like a movie poster.",
         "synopsis": (
-            "Movement and Recovery Environments reads one winter walk as a place, not as a portrait. "
-            "The frames move from the bare trees, to the figure in that landscape, to the pack at the "
-            "end of the trail. Together they treat recovery as time outside, in cold flat light, rather "
-            "than as a treatment room. There are no patients and no clinic interiors. The source "
-            "photograph is the same walk filed under Bare Trees. The crop order here asks a different "
-            "question: what kind of place supports movement. The study is complete at the scale of "
-            "one location."
+            "These rack cards are print pieces for Kairos Rejuvenation, each built like a movie poster. "
+            "One treats IV hydration as a rain-soaked city at night. One puts the service menu under a "
+            "figure rising through blue water. One is a warm portrait for hormone therapy for women, "
+            "with a road reflected in a pair of glasses. One splits medical aesthetics into black and "
+            "white. One sets hormone therapy for men inside a gold mountain profile. Aaron designed "
+            "the treatments and the type. Dr. Kristina Torrence is the physician on the cards. Aaron "
+            "does not diagnose or prescribe."
         ),
-        "image": "/public/files/movement-trees.jpg",
-        "alt": "Aaron Torrence on a winter trail, bare branches filling the sky behind him",
-        "plate": "",
-        "hero": "",
-        "tags": ["Photography", "Individual", "Series"],
+        "image": "/public/files/rack-aesthetics.jpg",
+        "alt": "Kairos Rejuvenation rack card, a black-and-white portrait split by feathers, titled Beauty in Balance",
+        "plate": "plate-full",
+        "hero": "story-hero-full",
+        "tags": ["Print", "Collaborative", "Kairos"],
+        "frame_row": "rack",
         "frames": [
-            ("/public/files/movement-figure.jpg", "Full frame of the same winter walk, Aaron in the trees", "Full frame"),
-            ("/public/files/movement-pack.jpg", "Lower crop of the same walk, jacket and pack strap", "The pack"),
+            ("/public/files/rack-iv.jpg", "Dark, rain-soaked city rack card for Kairos IV hydration", "IV hydration"),
+            ("/public/files/rack-menu.jpg", "Underwater rack card for the Kairos service menu", "Service menu"),
+            ("/public/files/rack-women.jpg", "Warm portrait rack card for hormone therapy for women", "Hormone therapy for women"),
+            ("/public/files/rack-men.jpg", "Gold mountain profile rack card for hormone therapy for men", "Hormone therapy for men"),
         ],
-        "actions": [],
+        "actions": [("https://www.kairosrejuvenation.com", "Open the live site", False)],
     },
     {
         "n": 10,
@@ -443,27 +442,36 @@ PIECES = [
         "lane": "process",
         "title": "Light, Story, Systems",
         "year": "2026",
-        "klass": "WDDE 495, Project 5. Process documentation for this portfolio.",
+        "klass": "WDDE 495, Project 5. Process sequence for this portfolio.",
         "collab": "Individual",
-        "contribution": "Aaron Torrence wrote the three-part method and made the board. It describes how the other nine pieces are ordered.",
-        "media": "Process document. One board and this written record.",
-        "blurb": "The method behind the portfolio. Light is the first decision, story is the second, and the system makes it repeatable.",
+        "contribution": "Aaron Torrence made this Canva sequence. It moves through the three decisions that order the other pieces: light, story, and systems.",
+        "media": "Canva sequence. A 15-second film and the three stills.",
+        "blurb": "A short Canva film of the method. Light first, then story, then the system that makes it repeatable.",
         "synopsis": (
-            "Light, Story, Systems is the process behind the portfolio. Light is the first decision: "
-            "what a frame or a page lets someone see. Story is the second: a cut, a still, or a room "
-            "a person can remember. Systems is the third: the cameras, pages, and calendars that make "
-            "that standard repeatable. The board on this page is that order, written so a reviewer "
-            "can see the judgment and not only the pictures. Generative tools can rough out a board, "
-            "and immersive tools are part of current digital practice, but they sit inside the sequence. "
-            "They do not replace it. Exposure, then narrative, then the build."
+            "Light, Story, Systems is a short Canva sequence for the method behind the portfolio. "
+            "Light is the first decision, a lamp and a window choosing what is seen. Story is the "
+            "second, a person at a window, a frame someone can remember. Systems is the third, a "
+            "camera, a notebook, and a calendar that make the standard repeatable. The sequence "
+            "moves, so the method is not only a diagram. Generative tools can rough a board, and "
+            "they sit inside the sequence. They do not replace it. Exposure, then narrative, then "
+            "the build. The small handwriting in the notebook is texture, not a shooting script."
         ),
         "image": "/public/files/light-story-systems.jpg",
-        "alt": "Three-panel process board labeled Light, Story, and Systems",
+        "alt": "A tungsten lamp and window light, with the word Light",
         "plate": "",
         "hero": "",
+        "video": "/public/files/light-story-systems.mp4",
+        "video_width": 1920,
+        "video_height": 1080,
         "tags": ["Process", "Individual", "WDDE 495"],
-        "frames": [],
-        "actions": [("/record/", "Read all ten synopses", False)],
+        "frames": [
+            ("/public/files/light-story.jpg", "A person at a window in warm light, with the word Story", "Story"),
+            ("/public/files/light-systems.jpg", "A camera, a notebook, and a calendar, with the word Systems", "Systems"),
+        ],
+        "actions": [
+            ("https://canva.link/8b37r5si7v8x6qc", "Open the Canva design", False),
+            ("/record/", "Read all ten synopses", False),
+        ],
     },
 ]
 
@@ -659,7 +667,7 @@ def facts(piece: dict) -> str:
         </dl>"""
 
 
-def frames_html(frames: list[tuple[str, str, str]]) -> str:
+def frames_html(frames: list[tuple[str, str, str]], row: str = "") -> str:
     if not frames:
         return ""
     cards = []
@@ -670,7 +678,32 @@ def frames_html(frames: list[tuple[str, str, str]]) -> str:
             <figcaption>{e(caption)}</figcaption>
           </figure>"""
         )
-    return '        <div class="frame-row">\n' + "\n".join(cards) + "\n        </div>"
+    klass = "frame-row rack" if row == "rack" else "frame-row"
+    return f'        <div class="{klass}">\n' + "\n".join(cards) + "\n        </div>"
+
+
+def hero_html(piece: dict) -> str:
+    pair = piece.get("pair") or []
+    if pair:
+        figures = []
+        for url, alt, caption in pair:
+            figures.append(
+                f"""          <figure>
+            {img_tag(url, alt)}
+            <figcaption>{e(caption)}</figcaption>
+          </figure>"""
+            )
+        return '        <div class="pair">\n' + "\n".join(figures) + "\n        </div>"
+    hero_class = "story-hero " + piece["hero"] if piece["hero"] else "story-hero"
+    if piece.get("video"):
+        return f"""        <figure class="{hero_class}">
+          <video controls playsinline preload="metadata" poster="{e(piece["image"])}" width="{piece["video_width"]}" height="{piece["video_height"]}" aria-label="{e(piece["title"])}">
+            <source src="{e(piece["video"])}" type="video/mp4" />
+          </video>
+        </figure>"""
+    return f"""        <figure class="{hero_class}">
+          {img_tag(piece["image"], piece["alt"])}
+        </figure>"""
 
 
 def actions_html(actions: list[tuple[str, str, bool]]) -> str:
@@ -703,7 +736,6 @@ def render_piece(index: int, piece: dict) -> None:
         nav_bits.insert(0, f'<a class="back" href="/work/{prev_piece["slug"]}/">Previous · {e(prev_piece["title"])}</a>')
     if next_piece:
         nav_bits.append(f'<a class="story-link" href="/work/{next_piece["slug"]}/">Next · {e(next_piece["title"])}</a>')
-    hero_class = "story-hero " + piece["hero"] if piece["hero"] else "story-hero"
     number = f"{piece['n']:02d}"
     description = piece["blurb"]
     title = f"{piece['title']} — Aaron Torrence"
@@ -717,13 +749,11 @@ def render_piece(index: int, piece: dict) -> None:
         <p class="meta">{number} · {e(piece["tags"][0])} · {e(piece["year"])}</p>
         <h1>{e(piece["title"])}</h1>
         <p class="dek">{e(piece["blurb"])}</p>
-        <figure class="{hero_class}">
-          {img_tag(piece["image"], piece["alt"])}
-        </figure>
+{hero_html(piece)}
 {facts(piece)}
         <h2>Synopsis</h2>
         <p class="synopsis">{e(piece["synopsis"])}</p>
-{frames_html(shot_frames(piece))}
+{frames_html(shot_frames(piece), piece.get("frame_row", ""))}
 {actions_html(piece["actions"])}
         <nav class="story-nav" aria-label="More work">
           {"".join(nav_bits)}
@@ -799,6 +829,7 @@ def render_work_index() -> None:
               <button type="button" data-filter="storyboard" aria-pressed="false">Storyboards</button>
               <button type="button" data-filter="web" aria-pressed="false">Web</button>
               <button type="button" data-filter="design" aria-pressed="false">Design</button>
+              <button type="button" data-filter="game" aria-pressed="false">Game</button>
               <button type="button" data-filter="identity" aria-pressed="false">Identity</button>
               <button type="button" data-filter="process" aria-pressed="false">Process</button>
             </div>
@@ -858,7 +889,7 @@ def render_films() -> None:
 
 def render_about() -> None:
     description = "Aaron Torrence is a filmmaker, photographer, and builder in Maryland. Career goals, path, and contact."
-    body = f"""{head("About — Aaron Torrence", description, "/about/", "/public/stills/aaron-portrait.jpg")}
+    body = f"""{head("About — Aaron Torrence", description, "/about/", "/public/stills/aaron-portrait-grade.jpg")}
   <body>
 {chrome("about")}
     <div data-barba="wrapper">
@@ -871,7 +902,7 @@ def render_about() -> None:
           </header>
           <section class="chapter" id="person">
             <div class="about-grid reveal">
-              {img_tag("/public/stills/aaron-portrait.jpg", "Aaron Torrence, in a cap and plaid shirt, beside a floor lamp")}
+              {img_tag("/public/stills/aaron-portrait-grade.jpg", "Aaron Torrence, in a cap and plaid shirt, beside a floor lamp")}
               <div>
                 <p class="eyebrow">Person</p>
                 <h2>Aaron Torrence</h2>
@@ -1065,6 +1096,8 @@ def patch_home() -> None:
         <a href="/record/">Record</a>"""
     if old_home_foot in text:
         text = text.replace(old_home_foot, new_home_foot, 1)
+    if "/public/stills/aaron-portrait.jpg" in text and (ROOT / "public/stills/aaron-portrait-grade.jpg").exists():
+        text = text.replace("/public/stills/aaron-portrait.jpg", "/public/stills/aaron-portrait-grade.jpg")
     path.write_text(text, encoding="utf-8")
     print("index.html")
 
@@ -1076,23 +1109,17 @@ def report() -> None:
         flag = "" if 90 <= count <= 120 else "  <-- adjust"
         print(f"  {piece['n']:02d} {count:3d}  {piece['title']}{flag}")
     print(f"  goals {words(GOALS)}")
+    urls = []
+    for piece in PIECES:
+        urls.append(piece["image"])
+        for frame in shot_frames(piece):
+            urls.append(frame[0])
+        for item in piece.get("pair") or []:
+            urls.append(item[0])
+    for film in FILMS:
+        urls.append(film["poster"])
     short = []
-    for url in [
-        "/public/files/bare-trees-branches.jpg",
-        "/public/files/bare-trees-gear.jpg",
-        "/public/files/irix-65-lens.jpg",
-        "/public/files/movement-trees.jpg",
-        "/public/stills/irix-65.webp",
-        "/public/stills/aaron-woods.webp",
-        "/public/files/yosemite.jpg",
-        "/public/files/site-storyboard.jpg",
-        "/public/files/light-story-systems.jpg",
-        "/public/films/heros-journey.jpg",
-        "/public/films/unwanted-hair.jpg",
-        "/public/films/ipl-treatment.jpg",
-        "/public/films/celebrate-health.jpg",
-        "/public/films/harvesting-joy.jpg",
-    ]:
+    for url in urls:
         width, height = dims(url)
         if min(width, height) < 400:
             short.append(f"{url} {width}x{height}")
