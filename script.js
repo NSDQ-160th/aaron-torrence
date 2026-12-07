@@ -2,13 +2,18 @@
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lanes = ["all", "film", "still", "storyboard", "web"];
+  var lanes = ["all", "still", "storyboard", "web", "design", "identity", "process"];
   var storyRoutes = {
     "health-wellness": "/work/health-wellness/",
-    "65-on-the-table": "/work/65-on-the-table/",
-    "bare-trees": "/work/bare-trees/",
     kairos: "/work/kairos/",
+    "bare-trees": "/work/bare-trees/",
+    "65-on-the-table": "/work/65-on-the-table/",
     "the-studio": "/work/the-studio/",
+    "beside-the-lamp": "/work/beside-the-lamp/",
+    yosemite: "/work/yosemite/",
+    "portfolio-structure": "/work/portfolio-structure/",
+    "movement-and-recovery": "/work/movement-and-recovery/",
+    "light-story-systems": "/work/light-story-systems/",
   };
   var navBound = false;
   var booted = false;

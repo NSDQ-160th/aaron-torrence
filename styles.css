@@ -376,6 +376,43 @@ h2 {
   letter-spacing: -0.03em;
   line-height: 0.98;
 }
+.story h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.05;
+  margin-top: 2.2rem;
+}
+.synopsis {
+  margin: 0.8rem 0 0;
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.dek { margin: 0.2rem 0 1.2rem; max-width: 40rem; color: var(--muted); }
+.contact-list {
+  display: grid;
+  gap: 0;
+  margin: 1.6rem 0 0;
+  padding: 0;
+}
+.contact-list div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+}
+.contact-list div:last-child { border-bottom: 1px solid var(--line); }
+.contact-list dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.contact-list dd { margin: 0; font-family: var(--serif); font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.2; }
+.contact-list a { text-decoration: none; border-bottom: 1px solid var(--ink); }
+.record-list { display: grid; gap: 2.4rem; margin-top: 1rem; }
+.record-list article { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.record-list h2 { margin-top: 0.3rem; }
 .piece h3 a { text-decoration: none; }
 .piece h3 a:hover { text-decoration: underline; text-underline-offset: 0.12em; }
 .piece > p, .story > p { margin: 0; max-width: 38rem; }
@@ -661,6 +698,19 @@ html.motion .reveal { opacity: 0; }
   .grove { opacity: 0.5; }
 }
 
+@media (min-width: 800px) {
+  .contact-list { grid-template-columns: 1fr 1fr; }
+  .contact-list div:nth-child(odd) { padding-right: 1.5rem; }
+  .contact-list div:nth-child(1),
+  .contact-list div:nth-child(2) { border-top: 1px solid var(--line); }
+}
+@media print {
+  .nav, .page-veil, .grove, .leaf, .tanzaku, .hero-wash, .story-nav, .filters, .footer { display: none !important; }
+  .piece, .reveal, html.motion .piece, html.motion .reveal { opacity: 1 !important; transform: none !important; }
+  .chapter, #work .piece, .stage, .story { min-height: 0; }
+  a { text-decoration: underline; }
+  body { background: #fff; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
