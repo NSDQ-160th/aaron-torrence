@@ -19,11 +19,22 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the studio bundle
+        run: |
+          npm ci
+          npm run build
+
       - name: Assemble the static site
         run: |
           rm -rf _site
           mkdir -p _site/public
-          cp index.html styles.css script.js 404.html _redirects _headers _site/
+          cp index.html styles.css script.js studio.js 404.html _redirects _headers _site/
           cp -R about contact work record _site/
           cp -R public/. _site/public/
           rm -f _site/public/_redirects _site/public/_headers

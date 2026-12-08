@@ -23,7 +23,7 @@ PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
 ASSET = "3"
-SHELL = "5"
+SHELL = "7"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -588,7 +588,7 @@ def shot_frames(piece: dict) -> list[tuple[str, str, str]]:
     return frames
 
 
-def head(title: str, description: str, path: str, image: str) -> str:
+def head(title: str, description: str, path: str, image: str, og_type: str = "website") -> str:
     canonical = SITE + path
     image_url = image if image.startswith("http") else SITE + bust(image)
     return f"""<!doctype html>
@@ -598,12 +598,12 @@ def head(title: str, description: str, path: str, image: str) -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{e(title)}</title>
     <meta name="description" content="{e(description)}" />
-    <meta name="theme-color" content="#f4efe6" />
+    <meta name="theme-color" content="#e6e6e9" />
     <link rel="canonical" href="{e(canonical)}" />
     <link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content="{e(title)}" />
     <meta property="og:description" content="{e(description)}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{e(og_type)}" />
     <meta property="og:url" content="{e(canonical)}" />
     <meta property="og:image" content="{e(image_url)}" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -619,7 +619,7 @@ def head(title: str, description: str, path: str, image: str) -> str:
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v={SHELL}" />
   </head>"""
 
@@ -631,11 +631,12 @@ def chrome(current: str) -> str:
 
     return f"""    <a class="skip" href="#content">Skip to content</a>
     <header class="nav">
-      <a class="mark" href="/">Aaron Torrence</a>
+      <a class="mark" href="/" aria-label="Aaron Torrence"><span aria-hidden="true">AT</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
         {item("/work/", "Work", "work")}{item("/work/kairos-films/", "Films", "films")}{item("/about/", "About", "about")}{item("/contact/", "Contact", "contact")}
       </nav>
+      <a class="nav-cta" href="/contact/">Get in touch</a>
     </header>
     <div class="page-veil" aria-hidden="true"></div>"""
 
@@ -651,8 +652,7 @@ def foot() -> str:
         <a href="/record/">Record</a>
       </nav>
     </footer>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="/studio.js?v={SHELL}"></script>
   <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
   <script src="/script.js?v={SHELL}"></script>
   </body>
@@ -1084,6 +1084,179 @@ def render_record() -> None:
     write(ROOT / "record" / "index.html", body)
 
 
+def render_home() -> None:
+    lead = next(piece for piece in PIECES if piece["slug"] == "the-studio")
+    rest = [piece for piece in PIECES if piece["slug"] != "the-studio"]
+    cards = "\n".join(card(piece, reveal=True) for piece in rest)
+    films = "\n".join(film_card(film) for film in FILMS)
+    phrases = [
+        "Filmmaker",
+        "Photographer",
+        "Builder",
+        "Hagerstown",
+        "Ten pieces",
+        "Five client films",
+        "Light",
+        "Story",
+        "Systems",
+        "WDDE 495",
+        "WDDE 320",
+        "CMST 315",
+        "Unity",
+        "Illustrator",
+        "Canva",
+        "Kairos Rejuvenation",
+    ]
+    phrase_html = "\n".join(f"            <li>{e(phrase)}</li>" for phrase in phrases)
+    bento = [
+        ("01", "Light", "Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen."),
+        ("02", "Story", "People remember a cut, a still, a room that felt considered. The rest is logistics."),
+        ("03", "Systems", "Cameras, crews, clinics, calendars — the work is to make the standard possible every day."),
+        ("04", "Film and stills", "A studio of one, focused on film, stills, storyboards, and the companies those skills made possible."),
+        ("05", "Sites and print", "Visual systems and front-end builds for small businesses, including Kairos Rejuvenation."),
+        ("06", "Kairos Rejuvenation", "Aaron designed and built the public website. Dr. Kristina Torrence is Medical Director. Aaron does not diagnose or prescribe."),
+    ]
+    bento_html = "\n".join(
+        f"""            <article class="bento-card glass">
+              <span>{num}</span>
+              <h3>{e(title)}</h3>
+              <p>{e(copy)}</p>
+            </article>"""
+        for num, title, copy in bento
+    )
+    description = "Aaron Torrence. Light, story, and the systems that carry them. A studio of one for film, stills, storyboards, and the companies those skills made possible."
+    document = head(
+        "Aaron Torrence — Filmmaker. Photographer. Builder.",
+        description,
+        "/",
+        "/public/og.jpg",
+        "profile",
+    )
+    document = document.replace(
+        "  </head>",
+        """    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aaron Torrence",
+        "jobTitle": "Filmmaker, photographer, and builder",
+        "image": "https://aaron-torrence.pages.dev/public/stills/aaron-portrait-grade.jpg",
+        "url": "https://aaron-torrence.pages.dev/",
+        "homeLocation": { "@type": "Place", "name": "Maryland" }
+      }
+    </script>
+  </head>""",
+        1,
+    )
+    body = f"""{document}
+  <body>
+{chrome("")}
+    <div data-barba="wrapper">
+      <div data-barba="container" data-barba-namespace="home">
+        <main id="content" tabindex="-1">
+          <section class="hero" id="top">
+            <p class="eyebrow">Hagerstown, Maryland</p>
+            <h1 class="display"><span class="mask"><span class="mask-line">Aaron Torrence</span></span></h1>
+            <p class="statement"><span class="mask"><span class="mask-line">Light, story, and the systems that carry them.</span></span></p>
+            <p class="lede">A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.</p>
+            <p class="hero-actions">
+              <a class="button" href="/contact/">Let’s talk</a>
+              <a class="button-glass" href="#work">See the work</a>
+            </p>
+            <ul class="chips" aria-label="Find the work">
+              <li><a href="/work/">All work</a></li>
+              <li><a href="/work/kairos-films/">Films</a></li>
+              <li><a href="/work/?lane=still">Stills</a></li>
+              <li><a href="/work/?lane=storyboard">Storyboards</a></li>
+              <li><a href="/work/?lane=web">Web</a></li>
+              <li><a href="/work/?lane=design">Design</a></li>
+              <li><a href="/work/?lane=game">Game</a></li>
+            </ul>
+            <a class="dive" href="#work">Scroll down and dive in</a>
+          </section>
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <ul>
+{phrase_html}
+              </ul>
+              <ul>
+{phrase_html}
+              </ul>
+            </div>
+          </div>
+          <section class="chapter" id="capabilities">
+            <div class="chapter-head reveal">
+              <p class="eyebrow">About</p>
+              <h2>The person.</h2>
+            </div>
+            <div class="about-grid reveal">
+              {img_tag("/public/stills/aaron-portrait-grade.jpg", "Aaron Torrence, in a cap and plaid shirt, beside a floor lamp")}
+              <div>
+                <p>Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.</p>
+                <p>He is married, with two kids, and lives in Maryland. He formerly worked at BET, Black Entertainment Television, served in Army Special Operations, worked for several government agencies, and returned to short films and digital media.</p>
+                <p class="story-actions">
+                  <a class="story-link" href="/about/">Full about</a>
+                  <a class="story-link" href="/public/files/aaron-torrence-resume.pdf" data-barba-prevent>Resume</a>
+                </p>
+              </div>
+            </div>
+            <div class="bento">
+{bento_html}
+            </div>
+          </section>
+          <section class="chapter" id="work">
+            <div class="chapter-head reveal">
+              <p class="eyebrow">Selected work</p>
+              <h2>Told one piece at a time.</h2>
+              <p class="section-lede">Ten pieces, plus five films for the clinic. The picture beside this is a start. Every title is in the list.</p>
+            </div>
+{card(lead, reveal=True)}
+{contents_html()}
+{cards}
+            <div class="film-strip">
+{films}
+            </div>
+            <p class="more-work"><a class="story-link" href="/work/">All ten pieces</a><a class="story-link" href="/work/kairos-films/">Client films</a></p>
+          </section>
+          <section class="chapter" id="approach">
+            <div class="chapter-head reveal">
+              <p class="eyebrow">Approach</p>
+              <h2>Light, then story, then the system.</h2>
+            </div>
+            <ol class="approach">
+              <li class="reveal">
+                <span>01</span>
+                <h3>Light</h3>
+                <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
+              </li>
+              <li class="reveal">
+                <span>02</span>
+                <h3>Story</h3>
+                <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
+              </li>
+              <li class="reveal">
+                <span>03</span>
+                <h3>Systems</h3>
+                <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>
+              </li>
+            </ol>
+          </section>
+          <section class="chapter" id="contact">
+            <div class="contact-panel reveal">
+              <p class="eyebrow">Contact</p>
+              <h2>It starts with a conversation.</h2>
+              <p class="section-lede">A cut, a still, a company, or a question. Start with Aaron.</p>
+              <p><a href="mailto:aarontorrence83@icloud.com">aarontorrence83@icloud.com</a> · Hagerstown, Maryland · <a href="tel:+19514884008">(951) 488-4008</a></p>
+              <p><a class="button" href="/contact/">Full contact</a></p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+{foot()}"""
+    write(ROOT / "index.html", body)
+
+
 def patch_home() -> None:
     path = ROOT / "index.html"
     text = path.read_text(encoding="utf-8")
@@ -1234,7 +1407,8 @@ def report() -> None:
 
 def main() -> None:
     os.chdir(ROOT)
-    make_images()
+    if os.environ.get("MAKE_IMAGES") == "1":
+        make_images()
     for index, piece in enumerate(PIECES):
         render_piece(index, piece)
     render_work_index()
@@ -1242,7 +1416,7 @@ def main() -> None:
     render_about()
     render_contact()
     render_record()
-    patch_home()
+    render_home()
     report()
 
 

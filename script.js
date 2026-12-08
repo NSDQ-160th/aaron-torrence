@@ -61,21 +61,16 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeNav();
     });
-    window.addEventListener(
-      "scroll",
-      function () {
-        nav.classList.toggle("is-scrolled", window.scrollY > 8);
-      },
-      { passive: true }
-    );
   }
 
   function syncNav() {
     var path = location.pathname;
     document.querySelectorAll(".nav-links a").forEach(function (anchor) {
       var href = anchor.getAttribute("href") || "";
+      var onFilms = path.indexOf("/work/kairos-films") === 0;
       var on =
-        (href === "/work/" && path.indexOf("/work") === 0) ||
+        (href === "/work/kairos-films/" && onFilms) ||
+        (href === "/work/" && path.indexOf("/work") === 0 && !onFilms) ||
         (href === "/about/" && path.indexOf("/about") === 0) ||
         (href === "/contact/" && path.indexOf("/contact") === 0);
       if (on) anchor.setAttribute("aria-current", "page");
@@ -113,280 +108,9 @@
     });
   }
 
-  var groveIdle = false;
-
-  function ensureGrove() {
-    if (document.querySelector(".grove")) return;
-    var grove = document.createElement("div");
-    grove.className = "grove";
-    grove.setAttribute("aria-hidden", "true");
-    grove.innerHTML =
-      '<svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax meet">' +
-      '<g class="grove-far" fill="#2a2622">' +
-      '<ellipse cx="1280" cy="210" rx="280" ry="170" opacity="0.05"/>' +
-      '<path opacity="0.055" d="M0 690C220 640 460 670 720 610 980 548 1200 590 1440 520L1440 900H0Z"/>' +
-      '<g opacity="0.2" transform="translate(48 560)">' +
-      '<path d="M40 250 46 36 52 250Z"/>' +
-      '<path fill="none" stroke="#2a2622" stroke-width="1.7" stroke-linecap="round" d="M46 150C18 132 6 96 24 64M46 118C74 100 90 72 78 42M46 86C26 68 22 42 36 26"/>' +
-      "</g></g>" +
-      '<g class="grove-mid" fill="none" stroke="#2a2622" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M1348 900C1332 720 1316 540 1292 370 1274 250 1256 170 1236 96" stroke-width="16" opacity="0.22"/>' +
-      '<path d="M1272 168C1160 128 1040 92 900 64" stroke-width="3.4" opacity="0.24"/>' +
-      '<path d="M1088 96C1024 78 980 88 930 112" stroke-width="1.8" opacity="0.18"/>' +
-      '<path d="M1184 120C1248 86 1312 72 1388 64" stroke-width="2.2" opacity="0.2"/>' +
-      '<path d="M1304 250C1360 210 1404 180 1436 150" stroke-width="3" opacity="0.2"/>' +
-      '<path d="M1316 420C1372 380 1410 350 1440 318" stroke-width="3.4" opacity="0.18"/>' +
-      '<path d="M1324 560C1376 530 1412 500 1440 470" stroke-width="2.4" opacity="0.16"/>' +
-      '<path d="M1260 140C1224 168 1204 206 1216 246" stroke-width="1.6" opacity="0.16"/>' +
-      "</g>" +
-      '<g class="grove-branch" fill="none" stroke="#2a2622" stroke-linecap="round">' +
-      '<path d="M1040 78C960 58 880 48 790 56" stroke-width="2" opacity="0.2"/>' +
-      '<path d="M900 60C874 42 858 22 868 6" stroke-width="1.4" opacity="0.16"/>' +
-      '<path d="M820 62C796 84 786 108 798 128" stroke-width="1.3" opacity="0.14"/>' +
-      "</g>" +
-      '<g transform="translate(868 44)"><g class="grove-bird"><g class="grove-bird-idle" fill="#1c1917">' +
-      '<path opacity="0.7" d="M0 7c7-2 13 0 16 5-4 1-9 4-14 4-1 4-3 7-2 10H-2c0-4 1-7 3-9-5 0-10-3-11-8 3-2 6-3 10-2z"/>' +
-      '<circle cx="12" cy="9" r="0.7" fill="#f4efe6"/>' +
-      '<path d="M15 9.2 21 8" stroke="#1c1917" stroke-width="1" fill="none"/>' +
-      "</g></g></g>" +
-      '<g transform="translate(1248 108)"><g class="grove-bird"><g class="grove-bird-idle" fill="#1c1917">' +
-      '<path opacity="0.62" d="M0 6c6-1 11 1 13 5-3 1-7 3-11 3-1 3-2 6-1 8h-3c0-3 1-6 2-7-4 0-8-2-9-6 2-2 5-3 9-3z"/>' +
-      '<circle cx="10" cy="8" r="0.6" fill="#f4efe6"/>' +
-      '<path d="M13 8.2 18 7.2" stroke="#1c1917" stroke-width="0.9" fill="none"/>' +
-      "</g></g></g>" +
-      '<g transform="translate(760 36)"><g class="grove-bird"><g class="grove-bird-idle" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" opacity="0.5">' +
-      '<path d="M0 12C10 2 16 8 22 10 30 2 38 6 46 12"/>' +
-      "</g></g></g>" +
-      '<g transform="translate(980 22)"><g class="grove-bird"><g class="grove-bird-idle" fill="none" stroke="#1c1917" stroke-width="1.35" stroke-linecap="round" opacity="0.4">' +
-      '<path d="M0 9C8 2 13 6 18 8 24 2 30 5 36 9"/>' +
-      "</g></g></g>" +
-      '<g transform="translate(620 88)"><g class="grove-bird"><g class="grove-bird-idle" fill="none" stroke="#1c1917" stroke-width="1.4" stroke-linecap="round" opacity="0.34">' +
-      '<path d="M0 8C9 0 15 5 20 6 27 0 34 4 40 8"/>' +
-      "</g></g></g>" +
-      '<g transform="translate(1100 70)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.26" d="M0 0c4 6 5 12 0 18-5-6-4-12 0-18z"/></g></g></g>' +
-      '<g transform="translate(1260 150)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.22" d="M0 0c5 7 6 14 0 20-6-6-5-13 0-20z"/></g></g></g>' +
-      '<g transform="translate(960 48)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.18" d="M0 0c3 5 4 10 0 15-4-5-3-10 0-15z"/></g></g></g>' +
-      '<g transform="translate(1360 280)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.22" d="M0 0c4 6 4 13 0 18-4-5-4-12 0-18z"/></g></g></g>' +
-      '<g transform="translate(1188 40)"><g class="grove-leaf"><g class="grove-leaf-idle"><path fill="#2a2622" opacity="0.16" d="M0 0c3 4 3 9 0 13-3-4-3-9 0-13z"/></g></g></g>' +
-      "</svg>";
-    var veilNode = veil();
-    if (veilNode && veilNode.parentNode) veilNode.parentNode.insertBefore(grove, veilNode);
-    else document.body.appendChild(grove);
-  }
-
-  function ensurePaperLight() {
-    if (reduce || document.querySelector(".paper-light")) return;
-    var canvas = document.createElement("canvas");
-    canvas.className = "paper-light";
-    canvas.setAttribute("aria-hidden", "true");
-    var gl = canvas.getContext("webgl", {
-      alpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      premultipliedAlpha: false,
-      powerPreference: "low-power",
-    });
-    if (!gl) return;
-    var grove = document.querySelector(".grove");
-    if (grove && grove.parentNode) grove.parentNode.insertBefore(canvas, grove);
-    else document.body.appendChild(canvas);
-
-    function shader(type, source) {
-      var sh = gl.createShader(type);
-      gl.shaderSource(sh, source);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        gl.deleteShader(sh);
-        return null;
-      }
-      return sh;
-    }
-
-    var vert = shader(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}");
-    var frag = shader(
-      gl.FRAGMENT_SHADER,
-      [
-        "precision mediump float;",
-        "uniform vec2 uRes;",
-        "uniform float uTime;",
-        "uniform vec2 uLight;",
-        "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-        "void main(){",
-        "  vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.0-gl_FragCoord.y/uRes.y);",
-        "  vec2 aspect=vec2(uRes.x/max(uRes.y,1.0),1.0);",
-        "  float warm=smoothstep(1.15,0.02,length((uv-uLight)*aspect));",
-        "  vec2 coolP=vec2(0.84+sin(uTime*0.05)*0.05,0.18+cos(uTime*0.04)*0.04);",
-        "  float cool=smoothstep(0.9,0.0,length((uv-coolP)*aspect));",
-        "  float grain=hash(gl_FragCoord.xy+vec2(floor(uTime*5.0)))-0.5;",
-        "  vec3 shadow=vec3(0.945,0.925,0.90);",
-        "  vec3 col=mix(shadow,vec3(1.0,0.995,0.985),clamp(warm,0.0,1.0));",
-        "  col=mix(col,vec3(0.97,0.975,0.99),cool*0.45);",
-        "  col+=grain*0.012;",
-        "  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);",
-        "}",
-      ].join("")
-    );
-    if (!vert || !frag) {
-      canvas.remove();
-      return;
-    }
-    var prog = gl.createProgram();
-    gl.attachShader(prog, vert);
-    gl.attachShader(prog, frag);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      canvas.remove();
-      return;
-    }
-    gl.useProgram(prog);
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var attr = gl.getAttribLocation(prog, "a");
-    gl.enableVertexAttribArray(attr);
-    gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
-    var uRes = gl.getUniformLocation(prog, "uRes");
-    var uTime = gl.getUniformLocation(prog, "uTime");
-    var uLight = gl.getUniformLocation(prog, "uLight");
-    var light = { x: 0.28, y: 0.62 };
-    var aim = { x: 0.28, y: 0.62, seen: false };
-    var running = true;
-    var raf = 0;
-    var last = 0;
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      var w = Math.max(1, Math.floor(window.innerWidth * dpr));
-      var h = Math.max(1, Math.floor(window.innerHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.useProgram(prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.enableVertexAttribArray(attr);
-        gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      }
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-
-    function frame(now) {
-      if (!running) return;
-      raf = window.requestAnimationFrame(frame);
-      if (now - last < 32) return;
-      last = now;
-      var sec = now * 0.001;
-      var wanderX = 0.32 + Math.sin(sec * 0.11) * 0.16;
-      var wanderY = 0.58 + Math.cos(sec * 0.07) * 0.14;
-      var tx = aim.seen ? aim.x * 0.72 + wanderX * 0.28 : wanderX;
-      var ty = aim.seen ? aim.y * 0.72 + wanderY * 0.28 : wanderY;
-      light.x += (tx - light.x) * 0.08;
-      light.y += (ty - light.y) * 0.08;
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, sec);
-      gl.uniform2f(uLight, light.x, light.y);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!canvas.getAttribute("data-ready")) canvas.setAttribute("data-ready", "1");
-    }
-
-    resize();
-    if (window.matchMedia("(pointer: fine)").matches) {
-      window.addEventListener(
-        "pointermove",
-        function (event) {
-          aim.seen = true;
-          aim.x = event.clientX / Math.max(1, window.innerWidth);
-          aim.y = event.clientY / Math.max(1, window.innerHeight);
-        },
-        { passive: true }
-      );
-    }
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        running = false;
-        window.cancelAnimationFrame(raf);
-      } else if (!running) {
-        running = true;
-        last = 0;
-        raf = window.requestAnimationFrame(frame);
-      }
-    });
-    canvas.addEventListener(
-      "webglcontextlost",
-      function (event) {
-        event.preventDefault();
-        running = false;
-        window.cancelAnimationFrame(raf);
-        canvas.remove();
-      },
-      false
-    );
-    raf = window.requestAnimationFrame(frame);
-  }
-
-  function scrub(target, vars, amount) {
-    vars.ease = "none";
-    vars.scrollTrigger = {
-      trigger: document.body,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: amount,
-    };
-    gsap.fromTo(target, { y: 0, x: 0, rotation: 0 }, vars);
-  }
-
-  function bindGrove() {
-    if (reduce || !window.gsap || !window.ScrollTrigger || !document.querySelector(".grove")) return;
-    if (!groveIdle) {
-      groveIdle = true;
-      gsap.to(".grove-bird-idle", {
-        y: -8,
-        duration: 2.8,
-        yoyo: true,
-        repeat: -1,
-        ease: "sine.inOut",
-        stagger: 0.4,
-      });
-      gsap.to(".grove-leaf-idle", {
-        rotation: 10,
-        duration: 4.2,
-        yoyo: true,
-        repeat: -1,
-        ease: "sine.inOut",
-        stagger: 0.25,
-        transformOrigin: "50% 0%",
-      });
-    }
-    scrub(".grove-far", { y: -48 }, 0.9);
-    scrub(".grove-mid", { y: -120, rotation: -1.4 }, 0.55);
-    scrub(".grove-branch", { y: -70, rotation: 2.4 }, 0.35);
-    scrub(".grove-bird", { y: -36, x: 26 }, 0.25);
-    scrub(".grove-leaf", { y: 80, x: -18, rotation: 16 }, 0.2);
-    var work = document.querySelector("#work");
-    var quiet = window.matchMedia("(max-width: 720px)").matches;
-    gsap.fromTo(
-      ".grove",
-      { opacity: quiet ? 0.5 : 1 },
-      {
-        opacity: quiet ? 0.22 : 0.34,
-        ease: "none",
-        scrollTrigger: work
-          ? { trigger: work, start: "top 80%", end: "top 20%", scrub: 0.4 }
-          : { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.6 },
-      }
-    );
-  }
-
   function showStatic() {
     document.documentElement.classList.remove("motion");
-    document.querySelectorAll(".reveal, .piece").forEach(function (el) {
+    document.querySelectorAll(".reveal, .piece, .mask-line").forEach(function (el) {
       el.style.opacity = "";
       el.style.visibility = "";
       el.style.transform = "";
@@ -401,9 +125,14 @@
     gsap.fromTo(batch, from, to);
   }
 
+  function studioSync() {
+    if (window.studio && window.studio.sync) window.studio.sync();
+  }
+
   function bindScroll() {
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       showStatic();
+      studioSync();
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
@@ -466,13 +195,11 @@
     document.querySelectorAll("img").forEach(function (img) {
       if (img.getAttribute("data-st") === "1") return;
       img.setAttribute("data-st", "1");
-      if (!img.complete) {
-        img.addEventListener("load", scheduleRefresh, { once: true });
-      }
+      if (!img.complete) img.addEventListener("load", scheduleRefresh, { once: true });
     });
-    bindGrove();
     bindStills();
     ScrollTrigger.refresh();
+    studioSync();
   }
 
   function bindStills() {
@@ -550,7 +277,7 @@
     var cover = veil();
     document.documentElement.classList.add("is-transitioning");
     closeNav();
-    if (!cover) return Promise.resolve();
+    if (!cover || reduce) return Promise.resolve();
     gsap.killTweensOf(cover);
     gsap.set(cover, { transformOrigin: "top center", scaleY: 0 });
     return gsap.to(cover, { scaleY: 1, duration: 0.32, ease: "power2.inOut" });
@@ -558,7 +285,7 @@
 
   function washEnter() {
     var cover = veil();
-    if (!cover) {
+    if (!cover || reduce) {
       document.documentElement.classList.remove("is-transitioning");
       return Promise.resolve();
     }
@@ -596,8 +323,6 @@
   function boot() {
     if (booted) return;
     booted = true;
-    ensureGrove();
-    ensurePaperLight();
     if (reduce || !window.gsap || !window.barba) {
       initPage();
       return;
@@ -612,7 +337,8 @@
     }
     barba.hooks.beforeEnter(function (data) {
       syncMeta(data.next && data.next.html);
-      window.scrollTo(0, 0);
+      if (window.studio && window.studio.scrollTop) window.studio.scrollTop();
+      else window.scrollTo(0, 0);
     });
     try {
       barba.init({
@@ -631,8 +357,6 @@
             leave: function () {
               return washLeave();
             },
-            // The next page is inserted below the current one. Measuring it
-            // here leaves the new pieces invisible until a later refresh.
             enter: function () {
               return Promise.resolve();
             },
@@ -653,9 +377,6 @@
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

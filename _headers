@@ -13,3 +13,6 @@
 
 /script.js
   Cache-Control: public, max-age=3600
+
+/studio.js
+  Cache-Control: public, max-age=3600
