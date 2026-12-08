@@ -23,7 +23,7 @@ PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
 ASSET = "3"
-SHELL = "8"
+SHELL = "15"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -1116,14 +1116,27 @@ def render_home() -> None:
         ("05", "Sites and print", "Visual systems and front-end builds for small businesses, including Kairos Rejuvenation."),
         ("06", "Kairos Rejuvenation", "Aaron designed and built the public website. Dr. Kristina Torrence is Medical Director. Aaron does not diagnose or prescribe."),
     ]
-    bento_html = "\n".join(
-        f"""            <article class="bento-card glass">
+    bento_parts = []
+    for index, (num, title, copy) in enumerate(bento):
+        if index < 3:
+            bento_parts.append(
+                f"""            <article class="bento-card glass principle narrative" data-narrative="1">
+              <div class="principle-copy">
+                <span>{num}</span>
+                <h3>{e(title)}</h3>
+                <p>{e(copy)}</p>
+              </div>
+            </article>"""
+            )
+        else:
+            bento_parts.append(
+                f"""            <article class="bento-card glass reveal">
               <span>{num}</span>
               <h3>{e(title)}</h3>
               <p>{e(copy)}</p>
             </article>"""
-        for num, title, copy in bento
-    )
+            )
+    bento_html = "\n".join(bento_parts)
     description = "Aaron Torrence. Light, story, and the systems that carry them. A studio of one for film, stills, storyboards, and the companies those skills made possible."
     document = head(
         "Aaron Torrence — Filmmaker. Photographer. Builder.",
@@ -1155,15 +1168,15 @@ def render_home() -> None:
       <div data-barba="container" data-barba-namespace="home">
         <main id="content" tabindex="-1">
           <section class="hero" id="top">
-            <p class="eyebrow">Hagerstown, Maryland</p>
-            <h1 class="display"><span class="mask"><span class="mask-line">Aaron Torrence</span></span></h1>
-            <p class="statement"><span class="mask"><span class="mask-line">Light, story, and the systems that carry them.</span></span></p>
-            <p class="lede">A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.</p>
-            <p class="hero-actions">
+            <p class="eyebrow narrative" data-narrative="1">Hagerstown, Maryland</p>
+            <h1 class="display narrative" data-narrative="1"><span class="mask"><span class="mask-line">Aaron Torrence</span></span></h1>
+            <p class="statement narrative" data-narrative="1"><span class="mask"><span class="mask-line">Light, story, and the systems that carry them.</span></span></p>
+            <p class="lede narrative" data-narrative="1">A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.</p>
+            <p class="hero-actions narrative" data-narrative="1">
               <a class="button" href="/contact/">Let’s talk</a>
               <a class="button-glass" href="#work">See the work</a>
             </p>
-            <ul class="chips" aria-label="Find the work">
+            <ul class="chips narrative" data-narrative="1" aria-label="Find the work">
               <li><a href="/work/">All work</a></li>
               <li><a href="/work/kairos-films/">Films</a></li>
               <li><a href="/work/?lane=still">Stills</a></li>
@@ -1172,7 +1185,7 @@ def render_home() -> None:
               <li><a href="/work/?lane=design">Design</a></li>
               <li><a href="/work/?lane=game">Game</a></li>
             </ul>
-            <a class="dive" href="#work">Scroll down and dive in</a>
+            <a class="dive narrative" data-narrative="1" href="#work">Scroll down and dive in</a>
           </section>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -1185,16 +1198,18 @@ def render_home() -> None:
             </div>
           </div>
           <section class="chapter" id="capabilities">
-            <div class="chapter-head reveal">
+            <div class="chapter-head narrative" data-narrative="1">
               <p class="eyebrow">About</p>
               <h2>The person.</h2>
             </div>
-            <div class="about-grid reveal">
-              {img_tag("/public/stills/aaron-portrait-grade.jpg", "Aaron Torrence, in a cap and plaid shirt, beside a floor lamp")}
-              <div>
-                <p>Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.</p>
-                <p>He is married, with two kids, and lives in Maryland. He formerly worked at BET, Black Entertainment Television, served in Army Special Operations, worked for several government agencies, and returned to short films and digital media.</p>
-                <p class="story-actions">
+            <div class="about-grid">
+              <figure class="portrait-reveal narrative" data-narrative="1">
+                {img_tag("/public/stills/aaron-portrait-grade.jpg", "Aaron Torrence, in a cap and plaid shirt, beside a floor lamp")}
+              </figure>
+              <div class="about-copy">
+                <p class="narrative bio-line" data-narrative="1">Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.</p>
+                <p class="narrative bio-line" data-narrative="1">He is married, with two kids, and lives in Maryland. He formerly worked at BET, Black Entertainment Television, served in Army Special Operations, worked for several government agencies, and returned to short films and digital media.</p>
+                <p class="story-actions narrative bio-line" data-narrative="1">
                   <a class="story-link" href="/about/">Full about</a>
                   <a class="story-link" href="/public/files/aaron-torrence-resume.pdf" data-barba-prevent>Resume</a>
                 </p>
@@ -1219,22 +1234,22 @@ def render_home() -> None:
             <p class="more-work"><a class="story-link" href="/work/">All ten pieces</a><a class="story-link" href="/work/kairos-films/">Client films</a></p>
           </section>
           <section class="chapter" id="approach">
-            <div class="chapter-head reveal">
+            <div class="chapter-head narrative" data-narrative="1">
               <p class="eyebrow">Approach</p>
               <h2>Light, then story, then the system.</h2>
             </div>
             <ol class="approach">
-              <li class="reveal">
+              <li class="narrative" data-narrative="1">
                 <span>01</span>
                 <h3>Light</h3>
                 <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
               </li>
-              <li class="reveal">
+              <li class="narrative" data-narrative="1">
                 <span>02</span>
                 <h3>Story</h3>
                 <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
               </li>
-              <li class="reveal">
+              <li class="narrative" data-narrative="1">
                 <span>03</span>
                 <h3>Systems</h3>
                 <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>

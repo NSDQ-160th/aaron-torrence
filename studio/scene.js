@@ -4,18 +4,20 @@ import * as THREE from "three";
 const HERO = {
   cam: [0.04, 0.02, 6.7],
   look: [0.02, -0.08, 0],
-  sculpture: [0.02, 1.05, 0],
+  sculpture: [0.12, 1.05, 0],
   distort: 0,
   emissive: 1.45,
-  spin: 1,
+  spin: 0,
+  scale: 1,
+  tiltX: 0.1,
+  tiltZ: 0.58,
   center: [0.91, 0.91, 0.914],
   edge: [0.855, 0.855, 0.864],
 };
 
-// Mount is the helix's rest orientation. Scroll never writes this yaw.
-const MOUNT_X = 0.1;
-const MOUNT_Z = 0.58;
-const SPIN_RATE = 0.16;
+// Hero mount lays the helix open for the name. Later poses ease tilt toward zero
+// so the same helix stands up as a column. Scroll still writes yaw on top of that.
+const IDLE_RATE = 0.045;
 
 class HelixCurve extends THREE.Curve {
   constructor(phase, radius, height, turns, bow) {
@@ -101,6 +103,10 @@ function readPose(pose, bag) {
   bag.look.set(...pose.look);
   bag.sculpture.set(...pose.sculpture);
   bag.emissive = pose.emissive;
+  bag.yaw = pose.spin;
+  bag.scale = pose.scale == null ? 1 : pose.scale;
+  bag.tiltX = pose.tiltX == null ? 0.1 : pose.tiltX;
+  bag.tiltZ = pose.tiltZ == null ? 0.58 : pose.tiltZ;
 }
 
 export function createScene(canvas, options) {
@@ -116,12 +122,20 @@ export function createScene(canvas, options) {
     look: new THREE.Vector3(...HERO.look),
     sculpture: new THREE.Vector3(...HERO.sculpture),
     emissive: HERO.emissive,
+    yaw: HERO.spin,
+    scale: HERO.scale,
+    tiltX: HERO.tiltX,
+    tiltZ: HERO.tiltZ,
   };
   const current = {
     cam: target.cam.clone(),
     look: target.look.clone(),
     sculpture: target.sculpture.clone(),
     emissive: target.emissive,
+    yaw: target.yaw,
+    scale: target.scale,
+    tiltX: target.tiltX,
+    tiltZ: target.tiltZ,
   };
 
   const renderer = new THREE.WebGLRenderer({
@@ -154,10 +168,11 @@ export function createScene(canvas, options) {
   scene.add(hemi, key, fill, rim);
 
   const rig = buildHelix(mobile);
+  const baseScale = rig.scale.x;
   scene.add(rig);
 
   let running = true;
-  let spinAngle = 0;
+  let idle = 0;
   const clock = new THREE.Clock();
 
   function resize() {
@@ -171,11 +186,14 @@ export function createScene(canvas, options) {
   }
 
   function present() {
-    rig.position.copy(current.sculpture);
+    // Narrow viewports keep the same upright pose, drawn closer to center so the column stays in frame.
+    const placeX = mobile ? current.sculpture.x * 0.48 : current.sculpture.x;
+    rig.position.set(placeX, current.sculpture.y, current.sculpture.z);
+    rig.scale.setScalar(baseScale * current.scale);
     rig.rotation.set(
-      MOUNT_X + smoothPointer.y * 0.03,
-      spinAngle + smoothPointer.x * 0.035,
-      MOUNT_Z
+      current.tiltX + smoothPointer.y * 0.03,
+      current.yaw + idle + smoothPointer.x * 0.035,
+      current.tiltZ
     );
     keyOffset.set(smoothPointer.x * 0.25, smoothPointer.y * 0.15, 0);
     key.position.copy(keyBase).add(keyOffset);
@@ -193,9 +211,13 @@ export function createScene(canvas, options) {
     current.look.lerp(target.look, glide);
     current.sculpture.lerp(target.sculpture, glide);
     current.emissive += (target.emissive - current.emissive) * glide;
+    current.yaw += (target.yaw - current.yaw) * glide;
+    current.scale += (target.scale - current.scale) * glide;
+    current.tiltX += (target.tiltX - current.tiltX) * glide;
+    current.tiltZ += (target.tiltZ - current.tiltZ) * glide;
     smoothPointer.x += (pointer.x - smoothPointer.x) * glide;
     smoothPointer.y += (pointer.y - smoothPointer.y) * glide;
-    if (!reduced) spinAngle += dt * SPIN_RATE;
+    if (!reduced) idle += dt * IDLE_RATE;
     present();
   }
 

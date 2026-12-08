@@ -110,7 +110,7 @@
 
   function showStatic() {
     document.documentElement.classList.remove("motion");
-    document.querySelectorAll(".reveal, .piece, .mask-line").forEach(function (el) {
+    document.querySelectorAll(".reveal, .piece, .mask-line, .narrative").forEach(function (el) {
       el.style.opacity = "";
       el.style.visibility = "";
       el.style.transform = "";
@@ -146,7 +146,7 @@
     var reveals = Array.prototype.filter.call(
       document.querySelectorAll(".reveal:not(.piece)"),
       function (el) {
-        return el.getAttribute("data-revealed") !== "1";
+        return el.getAttribute("data-revealed") !== "1" && el.getAttribute("data-narrative") !== "1";
       }
     );
 

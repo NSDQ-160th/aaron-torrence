@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=8" />
+    <link rel="stylesheet" href="/styles.css?v=15" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -55,15 +55,15 @@
       <div data-barba="container" data-barba-namespace="home">
         <main id="content" tabindex="-1">
           <section class="hero" id="top">
-            <p class="eyebrow">Hagerstown, Maryland</p>
-            <h1 class="display"><span class="mask"><span class="mask-line">Aaron Torrence</span></span></h1>
-            <p class="statement"><span class="mask"><span class="mask-line">Light, story, and the systems that carry them.</span></span></p>
-            <p class="lede">A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.</p>
-            <p class="hero-actions">
+            <p class="eyebrow narrative" data-narrative="1">Hagerstown, Maryland</p>
+            <h1 class="display narrative" data-narrative="1"><span class="mask"><span class="mask-line">Aaron Torrence</span></span></h1>
+            <p class="statement narrative" data-narrative="1"><span class="mask"><span class="mask-line">Light, story, and the systems that carry them.</span></span></p>
+            <p class="lede narrative" data-narrative="1">A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.</p>
+            <p class="hero-actions narrative" data-narrative="1">
               <a class="button" href="/contact/">Let’s talk</a>
               <a class="button-glass" href="#work">See the work</a>
             </p>
-            <ul class="chips" aria-label="Find the work">
+            <ul class="chips narrative" data-narrative="1" aria-label="Find the work">
               <li><a href="/work/">All work</a></li>
               <li><a href="/work/kairos-films/">Films</a></li>
               <li><a href="/work/?lane=still">Stills</a></li>
@@ -72,7 +72,7 @@
               <li><a href="/work/?lane=design">Design</a></li>
               <li><a href="/work/?lane=game">Game</a></li>
             </ul>
-            <a class="dive" href="#work">Scroll down and dive in</a>
+            <a class="dive narrative" data-narrative="1" href="#work">Scroll down and dive in</a>
           </section>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -115,48 +115,56 @@
             </div>
           </div>
           <section class="chapter" id="capabilities">
-            <div class="chapter-head reveal">
+            <div class="chapter-head narrative" data-narrative="1">
               <p class="eyebrow">About</p>
               <h2>The person.</h2>
             </div>
-            <div class="about-grid reveal">
-              <img src="/public/stills/aaron-portrait-grade.jpg?v=3" alt="Aaron Torrence, in a cap and plaid shirt, beside a floor lamp" width="1136" height="912" />
-              <div>
-                <p>Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.</p>
-                <p>He is married, with two kids, and lives in Maryland. He formerly worked at BET, Black Entertainment Television, served in Army Special Operations, worked for several government agencies, and returned to short films and digital media.</p>
-                <p class="story-actions">
+            <div class="about-grid">
+              <figure class="portrait-reveal narrative" data-narrative="1">
+                <img src="/public/stills/aaron-portrait-grade.jpg?v=3" alt="Aaron Torrence, in a cap and plaid shirt, beside a floor lamp" width="1136" height="912" />
+              </figure>
+              <div class="about-copy">
+                <p class="narrative bio-line" data-narrative="1">Aaron Torrence is a filmmaker, photographer, and builder. This page is his studio: film, stills, storyboards, and the companies those skills made possible.</p>
+                <p class="narrative bio-line" data-narrative="1">He is married, with two kids, and lives in Maryland. He formerly worked at BET, Black Entertainment Television, served in Army Special Operations, worked for several government agencies, and returned to short films and digital media.</p>
+                <p class="story-actions narrative bio-line" data-narrative="1">
                   <a class="story-link" href="/about/">Full about</a>
                   <a class="story-link" href="/public/files/aaron-torrence-resume.pdf" data-barba-prevent>Resume</a>
                 </p>
               </div>
             </div>
             <div class="bento">
-            <article class="bento-card glass">
-              <span>01</span>
-              <h3>Light</h3>
-              <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
+            <article class="bento-card glass principle narrative" data-narrative="1">
+              <div class="principle-copy">
+                <span>01</span>
+                <h3>Light</h3>
+                <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
+              </div>
             </article>
-            <article class="bento-card glass">
-              <span>02</span>
-              <h3>Story</h3>
-              <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
+            <article class="bento-card glass principle narrative" data-narrative="1">
+              <div class="principle-copy">
+                <span>02</span>
+                <h3>Story</h3>
+                <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
+              </div>
             </article>
-            <article class="bento-card glass">
-              <span>03</span>
-              <h3>Systems</h3>
-              <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>
+            <article class="bento-card glass principle narrative" data-narrative="1">
+              <div class="principle-copy">
+                <span>03</span>
+                <h3>Systems</h3>
+                <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>
+              </div>
             </article>
-            <article class="bento-card glass">
+            <article class="bento-card glass reveal">
               <span>04</span>
               <h3>Film and stills</h3>
               <p>A studio of one, focused on film, stills, storyboards, and the companies those skills made possible.</p>
             </article>
-            <article class="bento-card glass">
+            <article class="bento-card glass reveal">
               <span>05</span>
               <h3>Sites and print</h3>
               <p>Visual systems and front-end builds for small businesses, including Kairos Rejuvenation.</p>
             </article>
-            <article class="bento-card glass">
+            <article class="bento-card glass reveal">
               <span>06</span>
               <h3>Kairos Rejuvenation</h3>
               <p>Aaron designed and built the public website. Dr. Kristina Torrence is Medical Director. Aaron does not diagnose or prescribe.</p>
@@ -351,22 +359,22 @@
             <p class="more-work"><a class="story-link" href="/work/">All ten pieces</a><a class="story-link" href="/work/kairos-films/">Client films</a></p>
           </section>
           <section class="chapter" id="approach">
-            <div class="chapter-head reveal">
+            <div class="chapter-head narrative" data-narrative="1">
               <p class="eyebrow">Approach</p>
               <h2>Light, then story, then the system.</h2>
             </div>
             <ol class="approach">
-              <li class="reveal">
+              <li class="narrative" data-narrative="1">
                 <span>01</span>
                 <h3>Light</h3>
                 <p>Exposure is a decision. Whether a frame or a floor, the work starts by choosing what is seen.</p>
               </li>
-              <li class="reveal">
+              <li class="narrative" data-narrative="1">
                 <span>02</span>
                 <h3>Story</h3>
                 <p>People remember a cut, a still, a room that felt considered. The rest is logistics.</p>
               </li>
-              <li class="reveal">
+              <li class="narrative" data-narrative="1">
                 <span>03</span>
                 <h3>Systems</h3>
                 <p>Cameras, crews, clinics, calendars — the work is to make the standard possible every day.</p>
@@ -395,8 +403,8 @@
         <a href="/record/">Record</a>
       </nav>
     </footer>
-  <script src="/studio.js?v=8"></script>
+  <script src="/studio.js?v=15"></script>
   <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
-  <script src="/script.js?v=8"></script>
+  <script src="/script.js?v=15"></script>
   </body>
 </html>

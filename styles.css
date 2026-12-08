@@ -484,10 +484,48 @@ html.motion .pair img { transform: translate3d(0, calc(var(--drift, 0) * 1px), 0
 .approach p { margin: 0.35rem 0 0; color: var(--muted); }
 .about-grid {
   display: grid;
-  gap: 1.2rem;
-  align-items: start;
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  align-items: center;
 }
-.about-grid img { border-radius: 22px; }
+.portrait-reveal {
+  margin: 0;
+}
+.portrait-reveal img,
+.about-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  box-shadow: 0 28px 64px rgba(28, 28, 32, 0.1);
+}
+.about-copy { max-width: 38rem; }
+.about-copy p {
+  margin: 0.9rem 0 0;
+  max-width: 38rem;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.about-copy .story-actions { margin-top: 1.25rem; }
+#capabilities,
+#approach { position: relative; }
+#capabilities::before,
+#approach::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -4%;
+  width: 100vw;
+  height: 108%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#capabilities::before {
+  background: radial-gradient(ellipse at 50% 40%, rgba(236, 236, 239, 0.94) 0%, rgba(236, 236, 239, 0.62) 46%, transparent 74%);
+}
+#approach::before {
+  background: radial-gradient(ellipse at 22% 42%, rgba(236, 236, 239, 0.96) 0%, rgba(236, 236, 239, 0.72) 34%, transparent 62%);
+}
 .contact-panel, .footnote, .contact-list, .facts {
   padding: 1.1rem 1.15rem;
 }
@@ -563,12 +601,24 @@ html.motion .pair img { transform: translate3d(0, calc(var(--drift, 0) * 1px), 0
   padding: 2rem 0 3rem;
   color: var(--muted);
 }
+.footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -8vw;
+  right: -8vw;
+  top: 0;
+  bottom: -3rem;
+  background: linear-gradient(180deg, rgba(232, 232, 235, 0) 0%, rgba(232, 232, 235, 0.97) 16%, #e8e8eb 40%);
+  pointer-events: none;
+}
 .footer nav { display: flex; flex-wrap: wrap; gap: 0.9rem 1.15rem; }
 .footer a { color: var(--text); text-decoration: none; }
 .missing { min-height: 100vh; padding-top: 28vh; }
 
 html.motion .piece,
-html.motion .reveal { opacity: 0; }
+html.motion .reveal,
+html.motion .narrative { opacity: 0; }
 html.motion .reveal.is-in,
 html.motion .piece.is-in { opacity: 1; }
 
@@ -576,7 +626,7 @@ html.motion .piece.is-in { opacity: 1; }
   .nav-toggle { display: none; }
   .bento { grid-template-columns: 1.3fr 1fr 1fr; }
   .bento-card:nth-child(1) { grid-row: span 2; }
-  .about-grid { grid-template-columns: 0.8fr 1.2fr; }
+  .about-grid { grid-template-columns: minmax(240px, 0.78fr) 1.08fr; gap: clamp(1.6rem, 4vw, 3.4rem); }
   .pair { grid-template-columns: 1fr 1fr; }
   .film-grid, .film-strip { grid-template-columns: repeat(3, 1fr); }
   #work { grid-template-columns: 1fr 1fr; }
@@ -585,7 +635,9 @@ html.motion .piece.is-in { opacity: 1; }
   #work .film-strip,
   #work .more-work,
   #work .section-lede { grid-column: 1 / -1; }
-  .approach { grid-template-columns: repeat(3, 1fr); }
+  #approach .chapter-head,
+  #approach .approach { max-width: 34rem; }
+  #approach .approach { grid-template-columns: 1fr; }
 }
 @media (min-width: 800px) {
   .contents ol { grid-template-columns: 1fr 1fr; }
@@ -611,10 +663,38 @@ html.motion .piece.is-in { opacity: 1; }
   .nav.is-open .nav-links { display: flex; }
   .nav-links a { min-height: 44px; display: flex; align-items: center; }
   .film-grid, .film-strip { grid-template-columns: 1fr; }
+  .contents {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    padding: 0.65rem 0.9rem 0.8rem;
+  }
+  .contents::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -16px -12px -20px;
+    background: #f4f4f6;
+    border-radius: 32px;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 94% 90% at 50% 48%, #000 68%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
+    mask-image: radial-gradient(ellipse 94% 90% at 50% 48%, #000 68%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
+  }
+  #approach .approach li {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  #approach .chapter-head {
+    position: relative;
+    z-index: 1;
+    background: #f4f4f6;
+    border-radius: 16px;
+    padding: 0.4rem 0.75rem 0.15rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html.motion .piece,
   html.motion .reveal,
+  html.motion .narrative,
   .mask-line { opacity: 1; transform: none; }
   .marquee-track, .eyebrow::before { animation: none; }
   .plate img, .story-hero img, .pair img { transform: none !important; }

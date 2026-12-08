@@ -3,7 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { createScene } from "./scene.js";
 import { bindScroll } from "./scroll.js";
-import { bindMasks, bindMotion } from "./motion.js";
+import { bindMasks, bindMotion, bindNarrative } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
 window.gsap = gsap;
@@ -127,6 +127,7 @@ function boot() {
     sync() {
       bindScroll(scene, reduced);
       bindMasks(reduced);
+      bindNarrative(reduced);
       bindMotion(reduced);
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     },
