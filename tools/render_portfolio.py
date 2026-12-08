@@ -23,7 +23,7 @@ PUBLIC = ROOT / "public"
 FILES = PUBLIC / "files"
 SITE = "https://aaron-torrence.pages.dev"
 ASSET = "3"
-SHELL = "7"
+SHELL = "8"
 
 PAPER = (244, 239, 230)
 INK = (28, 25, 23)
@@ -631,7 +631,7 @@ def chrome(current: str) -> str:
 
     return f"""    <a class="skip" href="#content">Skip to content</a>
     <header class="nav">
-      <a class="mark" href="/" aria-label="Aaron Torrence"><span aria-hidden="true">AT</span></a>
+      <a class="mark" href="/" aria-label="Aaron Torrence"><span class="mark-full">Aaron Torrence</span><span class="mark-short">Aaron</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
         {item("/work/", "Work", "work")}{item("/work/kairos-films/", "Films", "films")}{item("/about/", "About", "about")}{item("/contact/", "Contact", "contact")}
